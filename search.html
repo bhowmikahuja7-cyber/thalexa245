@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thalexa – Professional Freelance Marketplace | 0% Commission Platform</title>
+  <meta name="description"
+    content="Thalexa - A premium freelance marketplace with 0% commission for freelancers. No service charges for clients, guaranteed security deposits for freelancers, and comprehensive post-project support.">
+  <meta name="keywords" content="freelance marketplace, 0% commission, freelancers, hire professionals, web development, graphic design, digital marketing">
+  <link rel="icon" href="https://i.ibb.co/KppHHbwP/thalexa-logo-final-removebg-preview.png" type="image/png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary-bg: #0a0a0a;
+      --secondary-bg: #1a1a1a;
+      --card-bg: #1c1c1c;
+      --text: #ffffff;
+      --text-light: #b0b0b0;
+      --gold: #D4AF37;
+      --gold-light: #F1E5AC;
+      --gold-dark: #B8860B;
+      --accent: #D4AF37;
+      --accent-hover: #B8860B;
+      --hire-btn: #D4AF37;
+      --hire-btn-hover: #B8860B;
+      --gradient-primary: linear-gradient(135deg, #0a0a0a 0%, #2a2a2a 100%);
+      --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--primary-bg);
+      font-family: 'Open Sans', sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      scroll-behavior: smooth;
+    }
+
+    section,
+    footer,
+    .topbar {
+      width: 100%;
+      margin: 0;
+    }
+
+    .topbar {
+      background: var(--primary-bg);
+      color: var(--gold);
+      font-size: .95rem;
+      font-weight: 500;
+      text-align: right;
+      padding: .5rem 1.25rem;
+      border-bottom: 1px solid var(--gold-light);
+    }
+
+    /* header / nav */
+    header {
+      background: var(--gradient-primary);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 200%;
+      background: rgba(212, 175, 55, 0.05);
+      transform: rotate(-15deg);
+      z-index: 0;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-image {
+      height: 50px;
+      width: auto;
+    }
+
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+      color: var(--gold);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      line-height: 1.2;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: flex-end;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      background: rgba(10, 10, 10, 0.9);
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--gold-light);
+    }
+
+    nav a {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all .25s;
+      padding: 8px 16px;
+      border-radius: 30px;
+      text-decoration: none;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    nav a:hover::after {
+      width: 80%;
+    }
+
+    nav a.active {
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    nav a.active::after {
+      width: 80%;
+    }
+
+    /* Join Now Button */
+    .join-button {
+      background: var(--gradient-gold);
+      color: #111;
+      border: none;
+      border-radius: 30px;
+      padding: 0.6rem 1.5rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(212, 175, 55, 0.3);
+      position: relative;
+      z-index: 1;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .join-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(212, 175, 55, 0.4);
+      background: linear-gradient(135deg, #B8860B 0%, #D4AF37 100%);
+    }
+
+    .join-button:active {
+      transform: translateY(1px);
+    }
+
+    /* categories */
+    .categories {
+      padding: 3rem 1rem;
+      text-align: center;
+      background: var(--primary-bg);
+    }
+
+    .categories h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      color: var(--gold);
+      position: relative;
+      display: inline-block;
+    }
+
+    .categories h2:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+    }
+
+    .categories > p {
+      margin-bottom: 2rem;
+      color: var(--text-light);
+      font-size: 1.1rem;
+    }
+
+    .category-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .category-card {
+      background: var(--card-bg);
+      padding: 1.1rem 1.4rem;
+      border-radius: 16px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, .08);
+      cursor: pointer;
+      transition: transform .25s, box-shadow .25s;
+      min-width: 180px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      position: relative;
+      border: 1px solid #333;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--text);
+    }
+
+    .category-card i {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      color: var(--gold);
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      color: var(--gold-dark);
+      border-color: var(--gold);
+    }
+
+    .category-card:hover::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient-gold);
+    }
+
+    .static-message {
+      text-align: center;
+      font-weight: 700;
+      margin: 2rem 0;
+      padding: 1.2rem;
+      background: var(--secondary-bg);
+      color: var(--gold);
+      border-radius: 10px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      border: 1px solid var(--gold-light);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .static-message i {
+      font-size: 1.5rem;
+    }
+
+    /* freelancer list */
+    .freelancers {
+      padding: 3rem 1rem;
+      text-align: center;
+      background: var(--primary-bg);
+    }
+
+    .freelancers h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      color: var(--gold);
+      position: relative;
+      display: inline-block;
+    }
+
+    .freelancers h2:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+    }
+
+    .freelancer-section,
+    .freelancer-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .freelancer-section {
+      display: none;
+    }
+
+    .freelancer-section.active {
+      display: flex;
+    }
+
+    .freelancer-list.hidden {
+      display: none;
+    }
+
+    .freelancer-card {
+      background: var(--card-bg);
+      width: 280px;
+      border-radius: 16px;
+      padding: 1.2rem 1rem;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, .08);
+      transition: transform .25s;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #333;
+      color: var(--text);
+    }
+
+    .freelancer-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--gradient-gold);
+    }
+
+    .freelancer-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, .12);
+      border-color: var(--gold-light);
+    }
+
+    .freelancer-card img,
+    .freelancer-card video {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      border: 1px solid #444;
+    }
+
+    .freelancer-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.15rem;
+      margin: .4rem 0;
+      color: #fff;
+    }
+
+    .freelancer-card p {
+      font-size: .95rem;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .hire-now-btn,
+    .upi-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .hire-now-btn {
+      margin-top: .75rem;
+      padding: .55rem 1.25rem;
+      font-size: .95rem;
+      color: #111;
+      background: var(--gradient-gold);
+      box-shadow: 0 4px 8px rgba(212, 175, 55, 0.3);
+    }
+
+    .hire-now-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 12px rgba(212, 175, 55, 0.4);
+      background: linear-gradient(135deg, #B8860B 0%, #D4AF37 100%);
+    }
+
+    .hire-now-btn:active {
+      transform: translateY(1px) scale(.98);
+    }
+
+    .back-button {
+      display: none;
+      margin: 0 auto 1rem;
+      background: var(--gold);
+      color: var(--primary-bg);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: .6rem 1.1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .back-button.show {
+      display: block;
+    }
+
+    .back-button:hover {
+      background: var(--gold-dark);
+      color: var(--primary-bg);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      padding: 4rem 1rem;
+      background: var(--primary-bg);
+      color: #fff;
+    }
+
+    .faq-section h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--gold);
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .faq-section h2:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      margin-bottom: 1.5rem;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--secondary-bg);
+      border: 1px solid var(--gold-light);
+    }
+
+    .faq-question {
+      padding: 1.2rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--gold);
+    }
+
+    .faq-answer {
+      padding: 0 1.2rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: var(--card-bg);
+      color: var(--text);
+    }
+
+    .faq-answer.active {
+      max-height: 300px;
+      padding: 1.2rem;
+    }
+
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Reviews Section */
+    .reviews-section {
+      padding: 4rem 1rem;
+      background: var(--primary-bg);
+      text-align: center;
+    }
+
+    .reviews-section h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.2rem;
+      margin-bottom: 3rem;
+      color: var(--gold);
+      position: relative;
+      display: inline-block;
+    }
+
+    .reviews-section h2:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+    }
+
+    .reviews-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .review-card {
+      background: var(--card-bg);
+      width: 350px;
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: left;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, .08);
+      position: relative;
+      border: 1px solid #333;
+      color: var(--text);
+    }
+
+    .review-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--gradient-gold);
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .reviewer-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .reviewer-role {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-top: 0.2rem;
+    }
+
+    .review-rating {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .review-content {
+      font-style: italic;
+      color: var(--text-light);
+      line-height: 1.6;
+      position: relative;
+      padding: 0 0.5rem;
+    }
+
+    .review-content::before,
+    .review-content::after {
+      content: '"';
+      font-size: 2rem;
+      color: var(--gold-light);
+      position: absolute;
+    }
+
+    .review-content::before {
+      top: -10px;
+      left: -10px;
+    }
+
+    .review-content::after {
+      bottom: -20px;
+      right: -10px;
+    }
+
+    footer {
+      background: var(--gradient-primary);
+      color: #fff;
+      text-align: center;
+      padding: 1.25rem 1rem;
+      font-size: .95rem;
+      margin-top: auto;
+      border-top: 2px solid var(--gold);
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    footer a:hover {
+      color: var(--gold-light);
+    }
+
+    /* Solid golden filled tick */
+    .solid-golden-tick {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      position: relative;
+      animation: golden-glow 2s infinite;
+      width: 26px;
+      height: 26px;
+      vertical-align: middle;
+    }
+
+    .solid-golden-tick svg {
+      width: 24px;
+      height: 24px;
+      filter:
+        drop-shadow(0 0 4px rgba(212, 175, 55, 0.8)) drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
+    }
+
+    @keyframes golden-glow {
+      0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 3px rgba(212, 175, 55, 0.7));
+      }
+
+      50% {
+        transform: scale(1.15);
+        filter:
+          drop-shadow(0 0 6px rgba(212, 175, 55, 0.9)) drop-shadow(0 0 12px rgba(212, 175, 55, 0.6));
+      }
+
+      100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 3px rgba(212, 175, 55, 0.7));
+      }
+    }
+
+    /* Add shine effect to the tick */
+    .solid-golden-tick::after {
+      content: "";
+      position: absolute;
+      top: 25%;
+      left: 25%;
+      width: 35%;
+      height: 20%;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      transform: rotate(35deg);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Ensure proper alignment with the name */
+    h3 {
+      display: flex;
+      align-items: center;
+      font-size: 1.2rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        padding: 1rem;
+      }
+
+      .logo-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+      }
+
+      .logo-image {
+        height: 40px;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        padding: 0.8rem;
+      }
+
+      nav a {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+      }
+
+      .join-button {
+        margin-top: 1rem;
+        padding: 0.5rem 1.2rem;
+        font-size: 0.9rem;
+      }
+
+      .category-card,
+      .freelancer-card,
+      .review-card {
+        width: 100%;
+        max-width: 350px;
+      }
+
+      .hire-now-btn {
+        width: 100%;
+      }
+
+      .categories h2:after,
+      .freelancers h2:after,
+      .faq-section h2:after,
+      .reviews-section h2:after {
+        bottom: -8px;
+        width: 50px;
+        height: 2px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ========= HEADER ========= -->
+  <header>
+    <div class="logo-container">
+      <a href="https://www.thalexa.in"><img src="https://i.ibb.co/XxY3G2ww/thalexa-logo-final-removebg-preview.png"
+          alt="Thalexa Logo" border="0" class="logo-image"></a>
+      <div class="logo">They Take.<br>We don't.</div>
+    </div>
+    <nav>
+      <a href="#freelancers">Top Freelancers</a>
+      <a href="#reviews">Client Reviews</a>
+      <a href="#faq">FAQs</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.thalexa.in/learn.html">Skill Development</a>
+      <a href="https://www.thalexa.in/login.html" class="join-button">Join Now</a>
+    </nav>
+  </header>
+
+  <!-- ========= CATEGORIES ========= -->
+  <section class="categories" id="categories">
+    <h2>Browse Professional Categories</h2>
+    <p>If your required category is not listed, please contact us at: <strong>thalexa98@gmail.com</strong></p>
+    <div class="category-list">
+      <div class="category-card" data-category="design">
+        <i class="fas fa-paint-brush"></i>
+        Canva Design
+      </div>
+      <div class="category-card" data-category="graphic">
+        <i class="fas fa-camera-retro"></i>
+        Graphic Design
+      </div>
+      <div class="category-card" data-category="photo">
+        <i class="fas fa-camera-retro"></i>
+        Photo Editing
+      </div>
+      <div class="category-card" data-category="app">
+        <i class="fas fa-mobile-alt"></i>
+        App Development
+      </div>
+      <div class="category-card" data-category="web">
+        <i class="fas fa-code"></i>
+        Web Development
+      </div>
+      <div class="category-card" data-category="marketing">
+        <i class="fas fa-chart-line"></i>
+        Digital Marketing
+      </div>
+      <div class="category-card" data-category="lang">
+        <i class="fas fa-pen-fancy"></i>
+        Programming Services
+      </div>
+      <div class="category-card" data-category="video">
+        <i class="fas fa-video"></i>
+        Video Editing
+      </div>
+      <div class="category-card" data-category="voice">
+        <i class="fas fa-microphone"></i>
+        Voice Over
+      </div>
+      <div class="category-card" data-category="act">
+        <i class="fas fa-theater-masks"></i>
+        Acting
+      </div>
+      <div class="category-card" data-category="content">
+        <i class="fas fa-file-alt"></i>
+        Content Writing
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= FREELANCERS ========= -->
+  <section class="freelancers" id="freelancers">
+    <h2>Our Professional Freelancers</h2>
+    <button class="back-button" id="backBtn">← Return to All Freelancers</button>
+
+    <div class="freelancer-section" id="design">
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/Jw0wSRDZ/Freelancer-banner-YATHARTH101.png" alt="Yatharth Mandowara - Canva Designer">
+        <h3>Yatharth Mandowara</h3>
+        <p>Canva Designer • ⭐5.0 • 1 review</p>
+        <p>Professional Code: 3130011</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Transforming concepts into memorable brand designs.</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/xkSQ1b7/VIPUL101.png" alt="Vipul Bishnoi - Canva Designer">
+        <h3>Vipul Bishnoi</h3>
+        <p>Canva Designer • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 1250071</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Converting ideas into impactful brand visualizations.</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/FL5HymkB/SIDDU101.png" alt="Eslavath Siddu - Canva Designer">
+        <h3>Eslavath Siddu</h3>
+        <p>Canva Designer • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 5082481</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Specialized in Instagram content and business advertisements</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+    </div>
+
+    <div class="freelancer-section" id="photo">
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/FLgTX5rS/garvit101.png" alt="Garvit Goyal - Photo Editor">
+        <h3>Garvit Goyal</h3>
+        <p>Photo Editor • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 3020201</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Professional and aesthetically enhanced photography</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/nsFSgMwp/MUKUL101.png" alt="Mukul - Photo Editor">
+        <h3>Mukul</h3>
+        <p>Photo Editor • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 4110181</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Photography that enhances your social media presence.</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+    </div>
+
+    <div class="freelancer-section" id="lang">
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/DPsLSRBw/AARUSH101.png" alt="Aarush Jha - Python Programmer">
+        <h3>Aarush Jha</h3>
+        <p>Python Programmer • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 7213021</p>
+        <p><strong>Pricing:</strong> Starting from ₹499</p>
+        <p>IIT Kharagpur student specializing in programming solutions</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/Pzfjk1PC/ANISH101.png" alt="Anish - AI/ML Specialist">
+        <h3>Anish</h3>
+        <p>Python, AI and ML • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 8120051</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Specializing in Artificial Intelligence and Machine Learning</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/CKwYHYNx/GARV101.png" alt="Garv Kochar - Python Programmer">
+        <h3>Garv Kochar</h3>
+        <p>Python Programmer • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 5700232</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Currently advancing Data Structures and Algorithms expertise</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/m5GzmbzG/ANKUSH101.png" alt="Ankush - Programmer">
+        <h3>Ankush</h3>
+        <p>Programmer • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 1273061</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Entry-level programming services</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+    </div>
+
+    <div class="freelancer-section" id="video">
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/vxq0brg7/AARUSH101-2.png" alt="Aarush Jha - Video Editor">
+        <h3>Aarush Jha</h3>
+        <p>Video Editor • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 7213021</p>
+        <p><strong>Pricing:</strong> Starting from ₹499</p>
+        <p>IIT Kharagpur student providing professional editing services</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/QFJrNT0M/SAMARTH101.png" alt="Samarth Kadam - Video Editor">
+        <h3>Samarth Kadam</h3>
+        <p>Video Editor • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 4314011</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Transformative video editing for enhanced engagement</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/6Jf04Fp7/AYUSH101.png" alt="Aayush Pareek - Video Editor">
+        <h3>Aayush Pareek</h3>
+        <p>Video Editor • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 332001</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Specialized in Instagram reel optimization</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/tMdkgGGp/inbound7866981798532643321.jpg" alt="Aniket - Video Editor">
+        <h3>Aniket</h3>
+        <p>Video Editor • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 1100391</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Viral content optimization for social media platforms</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/rffgyZHr/video-editing.png" alt="Arnav Shukla - Video Editor">
+        <h3>Arnav Shukla</h3>
+        <p>Video Editor • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 2610011</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Professional long-form video editing</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/V0X8gQtQ/ROSHAN101.png" alt="Roshan - Video Editor">
+        <h3>Roshan</h3>
+        <p>Video Editor • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 4612281</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Cinematic and gameplay editing specialist</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/NgYmknBH/AMARENDRA101.png" alt="Amarendra Swain - Video Editor">
+        <h3>Amarendra Swain</h3>
+        <p>Video Editor • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 7690061</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Fundamental long-form video editing services</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/VYzhfW6k/DEB101-2.png" alt="Debaditya Howlader - Video Editor">
+        <h3>Debaditya Howlader</h3>
+        <p>Video Editor • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 7001521</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>IIT Kharagpur student providing editing services</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/xQJx0JM/VICKY101.png" alt="Vicky - Video Editor">
+        <h3>Vicky</h3>
+        <p>Video Editor • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 4751102</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Growth-oriented video editing solutions</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+    </div>
+
+    <div class="freelancer-section" id="content">
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/NnVykmM5/NANDAN101.png" alt="Nandan Krishna S - Content Writer">
+        <h3>Nandan Krishna S</h3>
+        <p>Content/Script Writer • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 5700231</p>
+        <p><strong>Pricing:</strong> ₹500-1000 per 500-word article</p>
+        <p>Scriptwriting for organic video engagement enhancement</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/j9MQLHBT/SAMARTH101-2.png" alt="Samarth Kadam - Content Writer">
+        <h3>Samarth Kadam</h3>
+        <p>Content/Script Writer • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 4314011</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Script development for maximum content visibility</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/mrWWw6GQ/KULVEER101.png" alt="Kulveer - Content Writer">
+        <h3>Kulveer</h3>
+        <p>Content Writer • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 4751101</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Trend-focused content creation</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+    </div>
+
+    <div class="freelancer-section" id="app">
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/Kx0j0xJd/SURYANSH101.png" alt="Suryansh Surya - App Developer">
+        <h3>Suryansh Surya</h3>
+        <p>App Developer • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 8230011</p>
+        <p><strong>Pricing:</strong> Starting from ₹2999</p>
+        <p>Custom application development for businesses and startups</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/HD7ChVfD/DEB101.png" alt="Debaditya Howlader - App Developer">
+        <h3>Debaditya Howlader</h3>
+        <p>App Developer • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 7001521</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Personalized basic application development</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+    </div>
+
+    <div class="freelancer-section" id="marketing">
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/60cLTGck/DAKSH101.png" alt="Daksh Arora - Digital Marketer">
+        <h3>Daksh Arora</h3>
+        <p>Digital Marketer • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 1250551</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Expertise in SEO optimization and Google Ads management</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/rG1FBJSq/BHOWMIK101-2.png" alt="Bhowmik Ahuja - Digital Marketer">
+        <h3>Bhowmik Ahuja</h3>
+        <p>Digital Marketer • ⭐4.0 • 15 reviews</p>
+        <p>Professional Code: 4751103</p>
+        <p><strong>Pricing:</strong> Custom pricing based on requirements</p>
+        <p>Specialized in SEO, Google Ads, and meme marketing strategies</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/cht2jbp1/VIPUL101-2.png" alt="Vipul Bishnoi - Digital Marketer">
+        <h3>Vipul Bishnoi</h3>
+        <p>Digital Marketer • ⭐4.0 • 15 reviews</p>
+        <p>Professional Code: 1250071</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Expert in Meta and Google advertising platforms</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+    </div>
+
+    <div class="freelancer-section" id="writing">
+      <div class="freelancer-card">
+        <img src="" alt="Translation Services">
+        <h3>Service Expansion</h3>
+        <p>Translation Services • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: Available Soon</p>
+        <p><strong>Pricing:</strong> Customized pricing structure</p>
+        <p>Multilingual expertise in French, Spanish, English and Hindi</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+    </div>
+
+    <div class="freelancer-section" id="act">
+      <div class="freelancer-card">
+        <img src="" alt="Acting Services">
+        <h3>Service Expansion</h3>
+        <p>Acting Services • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: Available Soon</p>
+        <p><strong>Pricing:</strong> Customized pricing structure</p>
+        <p>Professional acting for UGC advertisements</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+    </div>
+
+    <div class="freelancer-section" id="voice">
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/4nwYJRx6/Freelancer-banner-AADI101-2.png" alt="Aaditya Baghel - Voice Over Artist">
+        <h3>Aaditya Baghel</h3>
+        <p>Voice Over Artist • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 4613311</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Professional voice services in English and Hindi</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+    </div>
+
+    <div class="freelancer-section" id="graphic">
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/kVtNpSx7/Prith-banner-1-1.png" alt="Prithibe Majumder - Graphic Designer">
+        <h3>Prithibe Majumder</h3>
+        <p>Graphic Designer • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 7001361</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>“Integrating technical precision with creative design — Python-enhanced, Canva-crafted solutions.”</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+    </div>
+
+    <div class="freelancer-section" id="web">
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/XZWCPgXd/BHOWMIK101.png" alt="Bhowmik Ahuja - Web Developer">
+        <h3>
+          <span class="solid-golden-tick">
+            <svg width="24" height="24" viewBox="0 0 24 24">
+              <!-- Golden tick icon would be placed here -->
+            </svg>
+          </span>
+          Bhowmik Ahuja
+        </h3>
+        <p>Front-end Web Developer • ⭐4.7 • 30 reviews</p>
+        <p>Professional Code: 4751103</p>
+        <p><strong>Pricing:</strong> Starting from ₹599</p>
+        <p>Primary developer of the Thalexa platform</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/kstbPZFS/JASH101.png" alt="Jash Jain - Developer">
+        <h3>Jash Jain</h3>
+        <p>Developer • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 7860011</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Specialized in UI and UX development</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/Xr2wHRf7/Freelancer-banner-AADI101.png" alt="Aaditya Baghel - Web Developer">
+        <h3>Aaditya Baghel</h3>
+        <p>Front-end Web Developer • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 461311</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>Website development for startup growth optimization</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/zTWV40cN/TANISHQ101.png" alt="Tanishq Chhonker - Web Developer">
+        <h3>Tanishq Chhonker</h3>
+        <p>Front-end Web Developer • ⭐5.0 • 0 reviews</p>
+        <p>Professional Code: 2820031</p>
+        <p><strong>Pricing:</strong> Starting from basic packages</p>
+        <p>A professional website serves as a perpetual business representative.</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">
+          Initiate Project
+        </button>
+      </div>
+    </div>
+
+    <!-- DEFAULT list -->
+    <div class="freelancer-list" id="defaultList">
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/XZWCPgXd/BHOWMIK101.png" alt="Bhowmik Ahuja - Web Developer">
+        <h3>Bhowmik Ahuja</h3>
+        <p>Front-end Website Developer • ⭐4.7 (30 reviews)</p>
+        <p>Professional Code: 4751103</p>
+        <p>Starting from ₹599</p>
+        <p>Primary developer of the Thalexa platform</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">Initiate Project</button>
+      </div>
+
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/60cLTGck/DAKSH101.png" alt="Daksh Arora - Digital Marketer">
+        <h3>Daksh Arora</h3>
+        <p>Digital Marketer • ⭐5.0 (0 reviews)</p>
+        <p>Professional Code: 1250551</p>
+        <p>Pricing: Starting from basic packages</p>
+        <p>Expert in SEO, Google and Meta advertising platforms.</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">Initiate Project</button>
+      </div>
+
+      <div class="freelancer-card">
+        <img src="https://i.ibb.co/DPsLSRBw/AARUSH101.png" alt="Aarush Jha - Developer">
+        <h3>Aarush Jha</h3>
+        <p>Python and Video Editor • ⭐5.0 (0 reviews)</p>
+        <p>Professional Code: 7213021</p>
+        <p>Starting from basic packages</p>
+        <p>IIT Kharagpur student currently advancing back-end development skills</p>
+        <button class="hire-now-btn" onclick="window.open('https://tally.so/r/mJj1QJ', '_blank')">Initiate Project</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= REVIEWS ========= -->
+  <section class="reviews-section" id="reviews">
+    <h2>Client Testimonials</h2>
+    <div class="reviews-container">
+      <div class="review-card">
+        <div class="review-header">
+          <div>
+            <div class="reviewer-name">Priya Gupta</div>
+            <div class="reviewer-role">Business Client</div>
+          </div>
+          <div class="review-rating">⭐5.0</div>
+        </div>
+        <div class="review-content">
+          Thalexa facilitated the identification of an exceptional designer within minutes. The zero-commission model allowed for increased project budget allocation toward actual development work.
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div>
+            <div class="reviewer-name">Aditya</div>
+            <div class="reviewer-role">WordPress Development Client</div>
+          </div>
+          <div class="review-rating">⭐4.0</div>
+        </div>
+        <div class="review-content">
+          The elimination of commission fees ensures I receive the full quoted amount. Thalexa has become my preferred platform for securing projects without intermediary complications.
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div>
+            <div class="reviewer-name">Rohit Verma</div>
+            <div class="reviewer-role">Voice Over Client</div>
+          </div>
+          <div class="review-rating">⭐4.5</div>
+        </div>
+        <div class="review-content">
+          The security deposit system implemented by Thalexa prior to project commencement establishes a foundation of safety and organization. A significant advantage for professional collaborations.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= FAQ ========= -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <h2><strong>Got some questions?</strong></h2>
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question">
+            What is Thalexa?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Thalexa is a 0% commission freelance marketplace designed to help freelancers and clients connect directly. Unlike other platforms, you keep 100% of your earnings, and clients get secure project handling and post-project support. It's perfect for students, beginners, and professionals looking for reliable freelance opportunities.
+          </div>
+        </div>
+                <div class="faq-item">
+          <div class="faq-question">
+            Is Thalexa free to use as a Freelancer or Client?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Yes, Thalexa is completely free to join as a freelancer or client. We charge 0% commission on all projects, no matter how many you complete. Our optional plans offer extra visibility, after-project support, and early access to high-end projects. See more at thalexa.in/pro.html.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            What makes Thalexa different?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            0% commission. Freelancing is free—you can join and get your first project without paying. We offer secure payments, post-project support, and optional plans (from ₹99) for more visibility and priority access to high-budget projects.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            Is my money secure?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Yes, completely. We use a secure escrow system for all projects. Before starting, both the client and the freelancer deposit a small percentage of the project value into escrow. This protects both parties: freelancers are guaranteed payment for completed work, and clients are guaranteed to receive the services they ordered.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            Who should join Thalexa?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Thalexa is the ideal platform for college students and professionals looking to freelance. We connect them with clients, including startup founders, SME owners, and MSME owners, who need their skills.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            How is my project and payment secured as a client?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Your payment is secured through an escrow account, as we stated in earlier FAQ 3, and We allow clients to sign a Non-Disclosure Agreement (NDA) to keep their project idea and details confidential. If any issue arises, the Thalexa team provides priority support to resolve disputes quickly.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            Does a client get any after-project support?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Clients with a Client Membership (₹899 for 3 months) get 2 months of after-project support from freelancers. This ensures that if anything breaks or needs updates, the client is covered without extra costs.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            I don't have any skills. Can I still freelance on Thalexa?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Yes. Just join as a freelancer in the category you want to learn. You can engage with the community to grow your experience and build a great portfolio through sample non-paid projects. You can email us (thalexa98@gmail.com) to request free sample projects to help you get started.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <section class="Contact" id="contact"></section>
+    <div style="margin-bottom: 10px;">
+      <a href="https://www.thalexa.in/privacy-policy.html" style="margin: 0 10px;">Privacy Policy</a> |
+      <a href="https://www.thalexa.in/terms-and-conditions.html" style="margin: 0 10px;">Terms and Conditions</a> |
+      <a href="https://www.thalexa.in/refund-policy.html" style="margin: 0 10px;">Refund Policy</a>
+    </div>
+    <div style="margin-bottom: 10px;">
+      For inquiries: <strong>thalexa98@gmail.com</strong><br>
+      Customer support: <strong>+91 8517801653</strong>
+    </div>
+    <div>
+      © 2025 Thalexa. All rights reserved. "They take. We don't." is a registered trademark of Thalexa.
+    </div>
+  </footer>
+
+  <script>
+    /* category filter */
+    const catCards = document.querySelectorAll('.category-card'),
+      allLists = document.querySelectorAll('.freelancer-section'),
+      backBtn = document.getElementById('backBtn'),
+      defaultList = document.getElementById('defaultList');
+
+    catCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.dataset.category;
+        allLists.forEach(l => l.classList.remove('active'));
+        defaultList.classList.add('hidden');
+        document.getElementById(id).classList.add('active');
+        backBtn.classList.add('show');
+
+        // Scroll to freelancers section
+        document.getElementById('freelancers').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    backBtn.addEventListener('click', () => {
+      allLists.forEach(l => l.classList.remove('active'));
+      defaultList.classList.remove('hidden');
+      backBtn.classList.remove('show');
+    });
+
+    /* FAQ Accordion */
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+
+      question.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+
+        // Close all items
+        faqItems.forEach(faqItem => {
+          faqItem.classList.remove('active');
+          faqItem.querySelector('.faq-answer').classList.remove('active');
+        });
+
+        // Open clicked item if it wasn't active
+        if (!isActive) {
+          item.classList.add('active');
+          answer.classList.add('active');
+        }
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      // Add click event listeners to all Aarush Jha profile cards
+      const aarushCards = document.querySelectorAll('.freelancer-card');
+
+      aarushCards.forEach(card => {
+        const nameElement = card.querySelector('h3');
+        if (nameElement && nameElement.textContent.includes('Aarush Jha')) {
+          card.style.cursor = 'pointer';
+          card.addEventListener('click', function () {
+            window.location.href = 'https://www.thalexa.in/aarush.html';
+          });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

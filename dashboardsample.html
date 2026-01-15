@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Thalexa</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #0a0a0a;
+            --secondary-bg: #1a1a1a;
+            --gold: #D4AF37;
+            --gold-light: #F1E5AC;
+            --text-light: #e0e0e0;
+            --accent: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, #1a1a1a 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, var(--secondary-bg) 0%, #151515 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .profile-card {
+            text-align: center;
+            padding-bottom: 25px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .profile-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            margin-bottom: 20px;
+        }
+
+        #user-name {
+            font-size: 24px;
+            color: var(--gold-light);
+            margin: 0 0 8px 0;
+            font-weight: 600;
+        }
+
+        #user-email {
+            font-size: 14px;
+            color: var(--text-light);
+            opacity: 0.8;
+        }
+
+        .support-message {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .support-message p {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .support-email {
+            color: var(--gold-light);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: default;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .logout-button {
+            text-decoration: none;
+            color: var(--text-light);
+            padding: 15px 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            cursor: pointer;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 16px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logout-button:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .main-content {
+            background: linear-gradient(180deg, var(--secondary-bg) 0%, #151515 100%);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .tab-buttons {
+            display: flex;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            padding: 18px 30px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dashboard-header {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 32px;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+        
+        .cta-button {
+            background: var(--gold);
+            color: var(--primary-bg);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--accent) 0%, #2a2a2a 100%);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .stat-card h3 {
+            margin: 0 0 15px 0;
+            color: var(--text-light);
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .stat-card p {
+            margin: 0;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .no-projects {
+            color: #888;
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            opacity: 0.7;
+        }
+
+        /* Onboarding Styles */
+        .onboarding-prompt {
+            text-align: center;
+            animation: fadeIn 0.6s ease;
+            padding: 20px 0;
+        }
+
+        .onboarding-prompt>p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .onboarding-options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .option-card {
+            background: linear-gradient(135deg, var(--accent) 0%, #2a2a2a 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            padding: 25px 30px;
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            text-decoration: none;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .option-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .option-card i {
+            font-size: 28px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .option-card h3 {
+            font-size: 20px;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        .option-card p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 992px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .main-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="profile-card">
+                <img id="profile-pic" src="https://placehold.co/100x100/0a0a0a/D4AF37?text=U" alt="User Avatar">
+                <h2 id="user-name">Hey there</h2>
+                <p id="user-email">Loading...</p>
+            </div>
+            <nav class="sidebar-nav"><button class="logout-button" id="logout-button"><i
+                        class="fas fa-sign-out-alt"></i> Logout</button></nav>
+            <div class="support-message">
+                <p>For any query, email us at:</p><span class="support-email"><i class="fas fa-envelope"></i>
+                    thalexa98@gmail.com</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div id="initial-onboarding-container"></div>
+
+            <div id="full-dashboard-container" style="display: none;">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="freelancer">Freelancer Dashboard</button>
+                    <button class="tab-btn" data-tab="client">Client Dashboard</button>
+                </div>
+
+                <div id="freelancer" class="tab-content active">
+                    <div id="freelancer-onboarding-prompt" class="onboarding-prompt" style="display: none;">
+                        <div class="onboarding-options">
+                            <a href="https://tally.so/r/wAYbpz" class="option-card">
+                                <i class="fas fa-user-tie"></i>
+                                <h3>Complete Freelancer Profile</h3>
+                                <p>Start finding projects and offering your skills.</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div id="freelancer-dashboard-content" style="display: none;">
+                        <div class="dashboard-header">
+                            <div>
+                                <h2>Freelancer Dashboard</h2>
+                                <p>Manage your projects</p>
+                            </div>
+                            <a href="bids.html" class="cta-button">Find & Bid on Projects</a>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h3>Projects Completed</h3>
+                                <p id="freelancer-completed-count">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Active Projects</h3>
+                                <p id="freelancer-active-count">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Payment received (₹)</h3>
+                                <p id="freelancer-revenue-received">0.00</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Payment Pending (₹)</h3>
+                                <p id="freelancer-payment-left">0.00</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Average Rating (★)</h3>
+                                <p id="freelancer-rating">0.0</p>
+                            </div>
+                        </div>
+                        <h3 class="section-title">Your Project List</h3>
+                        <ul id="freelancer-projects" class="project-list"></ul>
+                    </div>
+                </div>
+
+                <div id="client" class="tab-content">
+                    <div id="client-onboarding-prompt" class="onboarding-prompt" style="display: none;">
+                        <div class="onboarding-options">
+                            <a href="https://tally.so/r/mJj1QJ" class="option-card">
+                                <i class="fas fa-search-dollar"></i>
+                                <h3>Complete Client Profile</h3>
+                                <p>Start posting jobs and hiring talented professionals.</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div id="client-dashboard-content" style="display: none;">
+                        <div class="dashboard-header">
+                            <div>
+                                <h2>Client Dashboard</h2>
+                                <p>Manage your posted projects</p>
+                            </div>
+                            <a href="my-projects.html" class="cta-button">Create & Manage Projects</a>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h3>Projects Posted</h3>
+                                <p id="client-projects-count">0</p>
+                            </div>
+                        </div>
+                        <h3 class="section-title">Your Project List</h3>
+                        <ul id="client-projects" class="project-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const supabaseUrl = 'https://jpoyfkuujdlhfbsqmzkp.supabase.co';
+            const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impwb3lma3V1amRsaGZic3FtemtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk5MjkxMjAsImV4cCI6MjA3NTUwNTEyMH0.5HxSH9zeDVH3n8pDy6ivAHCxjsDkZhodL8B-TE7DH0c';
+            const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+            const initialOnboardingContainer = document.getElementById('initial-onboarding-container');
+            const fullDashboardContainer = document.getElementById('full-dashboard-container');
+
+            const freelancerPrompt = document.getElementById('freelancer-onboarding-prompt');
+            const freelancerContent = document.getElementById('freelancer-dashboard-content');
+            const clientPrompt = document.getElementById('client-onboarding-prompt');
+            const clientContent = document.getElementById('client-dashboard-content');
+
+            // --- TAB SWITCHING ---
+            document.querySelectorAll('.tab-btn').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    document.getElementById(tab.dataset.tab).classList.add('active');
+                });
+            });
+
+            const renderList = (elementId, data) => {
+                const list = document.getElementById(elementId);
+                const placeholder = `<p class="no-projects">${elementId.includes('freelancer') ? 'No projects found.' : 'No projects posted.'}</p>`;
+                list.innerHTML = !data || data.length === 0 ? placeholder : data.map(item => `<li class="project-item">${item.title} <span class="status">${item.status}</span></li>`).join('');
+            };
+
+            const fetchDashboardData = async (userId) => {
+                // Fetch data only if the main dashboard is visible
+                if (fullDashboardContainer.style.display !== 'block') return;
+
+                const [metricsRes, projectsRes] = await Promise.all([
+                    supabaseClient.from('Users').select('projects_completed_count, projects_posted_count, total_revenue_recieved, total_payment_left, average_rating').eq('id', userId).single(),
+                    supabaseClient.from('projects').select('title, status, client_id, freelancer_id').or(`client_id.eq.${userId},freelancer_id.eq.${userId}`)
+                ]);
+                if (metricsRes.data) {
+                    const d = metricsRes.data;
+                    document.getElementById('freelancer-completed-count').textContent = d.projects_completed_count || 0;
+                    document.getElementById('client-projects-count').textContent = d.projects_posted_count || 0;
+                    document.getElementById('freelancer-revenue-received').textContent = (d.total_revenue_recieved || 0).toFixed(2);
+                    document.getElementById('freelancer-payment-left').textContent = (d.total_payment_left || 0).toFixed(2);
+                    document.getElementById('freelancer-rating').textContent = (d.average_rating || 0).toFixed(1);
+                }
+                if (projectsRes.data) {
+                    const p = projectsRes.data;
+                    const fProjects = p.filter(proj => proj.freelancer_id === userId);
+                    document.getElementById('freelancer-active-count').textContent = fProjects.filter(fp => fp.status === 'in_progress').length;
+                    renderList('freelancer-projects', fProjects);
+                    renderList('client-projects', p.filter(proj => proj.client_id === userId));
+                }
+            };
+
+            const initializeDashboard = async () => {
+                const { data: { session } } = await supabaseClient.auth.getSession();
+                if (!session) { window.location.href = 'https://www.thalexa.in'; return; }
+
+                const user = session.user;
+                document.getElementById('profile-pic').src = user.user_metadata.avatar_url || `https://placehold.co/100x100/0a0a0a/D4AF37?text=${user.email.charAt(0).toUpperCase()}`;
+                document.getElementById('user-name').textContent = user.user_metadata.full_name || 'User';
+                document.getElementById('user-email').textContent = user.email;
+
+                const { data: profile, error } = await supabaseClient
+                    .from('Users')
+                    .select('is_onboarding_complete_freelancer, is_onboarding_complete_client')
+                    .eq('id', user.id)
+                    .single();
+
+                if (error && error.code !== 'PGRST116') { console.error("Error fetching onboarding status:", error.message); return; }
+
+                const isFreelancerComplete = profile?.is_onboarding_complete_freelancer === true;
+                const isClientComplete = profile?.is_onboarding_complete_client === true;
+
+                // --- LOGIC TREE ---
+
+                // Case 1: Brand new user, neither profile is complete.
+                if (!isFreelancerComplete && !isClientComplete) {
+                    fullDashboardContainer.style.display = 'none'; // Hide the main dashboard
+                    initialOnboardingContainer.innerHTML = `
+                        <div class="onboarding-prompt">
+                            <p>Welcome to Thalexa! Choose a path to get started.</p>
+                            <div class="onboarding-options">
+                                <a href="https://tally.so/r/wAYbpz" class="option-card">
+                                    <i class="fas fa-user-tie"></i><h3>Become a Freelancer</h3><p>Complete your profile to start finding projects.</p>
+                                </a>
+                                <a href="https://tally.so/r/mJj1QJ" class="option-card">
+                                    <i class="fas fa-search-dollar"></i><h3>Become a Client</h3><p>Provide your details to post jobs and hire talent.</p>
+                                </a>
+                            </div>
+                        </div>`;
+                }
+                // Case 2: At least one profile is complete, so show the main dashboard.
+                else {
+                    initialOnboardingContainer.style.display = 'none'; // Hide the initial choice screen
+                    fullDashboardContainer.style.display = 'block'; // Show the main dashboard with tabs
+
+                    // Handle Freelancer Tab content
+                    if (isFreelancerComplete) {
+                        freelancerPrompt.style.display = 'none';
+                        freelancerContent.style.display = 'block';
+                    } else {
+                        freelancerPrompt.style.display = 'block';
+                        freelancerContent.style.display = 'none';
+                    }
+
+                    // Handle Client Tab content
+                    if (isClientComplete) {
+                        clientPrompt.style.display = 'none';
+                        clientContent.style.display = 'block';
+                    } else {
+                        clientPrompt.style.display = 'block';
+                        clientContent.style.display = 'none';
+                    }
+
+                    // Fetch data for the visible dashboard parts
+                    fetchDashboardData(user.id);
+                }
+            };
+
+            document.getElementById('logout-button').addEventListener('click', async () => {
+                await supabaseClient.auth.signOut();
+                window.location.href = 'https://www.thalexa.in';
+            });
+
+            initializeDashboard();
+        });
+    </script>
+</body>
+</html>

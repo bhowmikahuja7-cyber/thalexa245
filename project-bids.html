@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Bids - Thalexa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex-grow: 1;
+            /* Ensures main content pushes footer down */
+        }
+
+        .theme-gold {
+            color: #FFD700;
+        }
+
+        .theme-gold-light {
+            color: #FFE55C;
+        }
+
+        .bg-theme-gold {
+            background-color: #FFD700;
+        }
+
+        .bg-theme-gold-gradient {
+            background: linear-gradient(135deg, #FFD700 0%, #FFE55C 100%);
+        }
+
+        .border-theme-gold {
+            border-color: #FFD700;
+        }
+
+        .hover-bg-theme-gold-dark:hover {
+            background-color: #e6c200;
+        }
+
+        .bg-premium-dark {
+            background-color: #0c0c0c;
+        }
+
+        .bg-premium-card {
+            background: linear-gradient(145deg, #1a1a1a 0%, #0f0f0f 100%);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .text-premium-light {
+            color: #f0f0f0;
+        }
+
+        .text-premium-gray {
+            color: #a0a0a0;
+        }
+
+        .border-premium {
+            border-color: #2a2a2a;
+        }
+
+        .loader {
+            width: 50px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 8px solid #0000;
+            border-right-color: #FFD700;
+            animation: l2 1s infinite linear;
+            margin: 2rem auto;
+        }
+
+        @keyframes l2 {
+            to {
+                transform: rotate(1turn)
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.1);
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFD700 0%, #FFE55C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-gradient {
+            background: linear-gradient(90deg, rgba(12, 12, 12, 0.95) 0%, rgba(26, 26, 26, 0.95) 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .status-indicator {
+            font-weight: 500;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .status-waiting {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 229, 92, 0.05) 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.3);
+            color: #FFD700;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .status-waiting::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        .status-completed {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(22, 163, 74, 0.1) 100%);
+            border: 1.5px solid rgba(34, 197, 94, 0.4);
+            color: #4ade80;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.1);
+        }
+
+        .status-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+    </style>
+</head>
+
+<body class="text-white">
+
+    <nav class="nav-gradient shadow-xl sticky top-0 z-50 border-b border-premium">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="/index.html" class="text-2xl font-bold gold-gradient-text flex items-center">
+                    <i class="fas fa-crown mr-2"></i>Thalexa
+                </a>
+                <a href="/my-projects.html"
+                    class="text-premium-gray hover:theme-gold px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 border border-premium hover:border-theme-gold flex items-center">
+                    <i class="fas fa-arrow-left mr-2"></i> Back to My Projects
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div id="project-details-container" class="mb-16 fade-in">
+            </div>
+
+            <div class="flex items-center mb-8">
+                <div class="h-0.5 bg-gradient-to-r from-transparent via-theme-gold to-transparent flex-grow mr-4"></div>
+                <h2 class="text-3xl font-bold text-center gold-gradient-text">Bids Received</h2>
+                <div class="h-0.5 bg-gradient-to-r from-transparent via-theme-gold to-transparent flex-grow ml-4"></div>
+            </div>
+
+            <div id="bids-list-container" class="space-y-8">
+                <div id="loading-spinner" class="loader"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-premium-dark border-t border-premium mt-20 text-premium-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div>
+                    <a href="https://thalexa.in" class="text-3xl font-bold gold-gradient-text flex items-center mb-4">
+                        <i class="fas fa-crown mr-2"></i>Thalexa
+                    </a>
+                    <p class="text-sm mb-6 max-w-xs">The freelance marketplace that puts people first. They take. We
+                        don't.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://whatsapp.com/channel/0029VbCAJqU6LwHq7m8Njc3I"
+                            class="w-10 h-10 flex items-center justify-center border border-premium rounded-full text-premium-gray hover:text-theme-gold hover:border-theme-gold transition-all duration-300">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.instagram.com/thalexa.in/"
+                            class="w-10 h-10 flex items-center justify-center border border-premium rounded-full text-premium-gray hover:text-theme-gold hover:border-theme-gold transition-all duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold text-premium-light mb-4">Resources</h4>
+                    <ul class="space-y-3">
+                        <li><a href="https://www.thalexa.in/privacy-policy.html"
+                                class="text-sm hover:text-theme-gold transition-all duration-300">Privacy Policy</a>
+                        </li>
+                        <li><a href="https://www.thalexa.in/terms-and-conditions.html"
+                                class="text-sm hover:text-theme-gold transition-all duration-300">Terms and
+                                Conditions</a></li>
+                        <li><a href="https://www.thalexa.in/refund-policy.html"
+                                class="text-sm hover:text-theme-gold transition-all duration-300">Refund Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold text-premium-light mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="text-sm">
+                            For any query: <br>
+                            <strong class="text-premium-light font-medium">thalexa98@gmail.com</strong>
+                        </li>
+                        <li class="text-sm">
+                            Customer Support: <br>
+                            <strong class="text-premium-light font-medium">+91 8517801653</strong>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="bg-premium-dark border-t border-premium">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+                <p class="text-xs">
+                    © 2025 Thalexa. All rights reserved. "They take. We don't." is a trademark of Thalexa.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+
+    <div id="accept-bid-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="modal-overlay fixed inset-0"></div>
+        <div class="bg-premium-card border border-premium rounded-xl shadow-2xl w-full max-w-lg z-10 fade-in"
+            style="animation-duration: 0.3s;">
+            <div class="p-8">
+                <div class="flex items-center justify-center mb-6">
+                    <div
+                        class="w-16 h-16 rounded-full bg-theme-gold-gradient flex items-center justify-center text-black text-3xl">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <h3 class="text-3xl font-bold text-center gold-gradient-text mb-4">Confirm Bid Acceptance</h3>
+                <p class="text-premium-gray text-center text-lg mb-6">
+                    You are about to accept the bid of <strong id="modal-bid-amount"
+                        class="text-theme-gold-light">₹0</strong> from this freelancer.
+                </p>
+                <p class="text-premium-gray text-center text-sm mb-6">
+                    Clicking "Confirm" will automatically email the freelancer.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <button id="modal-cancel-btn"
+                        class="bg-premium-dark border border-premium text-premium-light font-bold py-3 px-6 rounded-lg hover:border-red-500 hover:text-red-400 transition-all duration-300">
+                        Cancel
+                    </button>
+                    <button id="modal-confirm-btn"
+                        class="bg-theme-gold-gradient text-black font-bold py-3 px-6 rounded-lg hover:shadow-lg hover:gold-glow transition-all duration-300 flex items-center justify-center">
+                        <i class="fas fa-check-circle mr-2"></i> Confirm
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-modal" class="fixed inset-0 z-[60] flex items-center justify-center p-4 hidden">
+        <div class="modal-overlay fixed inset-0"></div>
+        <div
+            class="bg-premium-card border border-premium rounded-xl shadow-2xl w-full max-w-lg z-10 fade-in p-8 text-center">
+            <div
+                class="w-20 h-20 rounded-full bg-green-500 flex items-center justify-center text-white text-4xl mx-auto mb-6">
+                <i class="fas fa-envelope-circle-check"></i>
+            </div>
+            <h3 class="text-3xl font-bold text-green-400 mb-4">Success!</h3>
+            <p class="text-premium-gray text-lg mb-8">
+                The freelancer has been notified via email.
+            </p>
+            <button id="modal-close-success-btn"
+                class="bg-theme-gold-gradient text-black font-bold py-3 px-6 rounded-lg w-full">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <div id="details-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="modal-overlay fixed inset-0"></div>
+        <div class="bg-premium-card border border-premium rounded-xl shadow-2xl w-full max-w-2xl z-10 fade-in"
+            style="animation-duration: 0.3s;">
+            <div class="p-8 max-h-[80vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-3xl font-bold gold-gradient-text">Freelancer Application</h3>
+                    <button id="details-modal-close-btn"
+                        class="text-premium-gray hover:text-white text-3xl transition-all duration-300">&times;</button>
+                </div>
+
+                <div id="details-modal-spinner" class="text-center py-16 hidden">
+                    <div class="loader"></div>
+                    <p class="text-premium-gray">Fetching details...</p>
+                </div>
+
+                <div id="details-modal-content" class="space-y-6">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        const SUPABASE_URL = 'https://jpoyfkuujdlhfbsqmzkp.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impwb3lma3V1amRsaGZic3FtemtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk5MjkxMjAsImV4cCI6MjA3NTUwNTEyMH0.5HxSH9zeDVH3n8pDy6ivAHCxjsDkZhodL8B-TE7DH0c';
+
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        const projectDetailsContainer = document.getElementById('project-details-container');
+        const bidsListContainer = document.getElementById('bids-list-container');
+        const loadingSpinner = document.getElementById('loading-spinner');
+
+        // Accept Modal Elements
+        const acceptModal = document.getElementById('accept-bid-modal');
+        const modalBidAmount = document.getElementById('modal-bid-amount');
+        const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+        const modalCancelBtn = document.getElementById('modal-cancel-btn');
+
+        // Success Modal Elements
+        const successModal = document.getElementById('success-modal');
+        const modalCloseSuccessBtn = document.getElementById('modal-close-success-btn');
+
+        // Details Modal Elements
+        const detailsModal = document.getElementById('details-modal');
+        const detailsModalCloseBtn = document.getElementById('details-modal-close-btn');
+        const detailsModalSpinner = document.getElementById('details-modal-spinner');
+        const detailsModalContent = document.getElementById('details-modal-content');
+        const detailsModalOverlay = detailsModal.querySelector('.modal-overlay');
+
+        function getProjectId() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id');
+        }
+
+        async function fetchProjectDetails(projectId) {
+            const { data: project, error } = await supabase
+                .from('projects')
+                .select('*, status, is_completed, awarded_bid_id')
+                .eq('id', projectId)
+                .single();
+
+            if (error || !project) {
+                projectDetailsContainer.innerHTML = '<div class="bg-red-900 border border-red-700 text-red-300 p-4 rounded-lg text-center">Could not load project details.</div>';
+                console.error("Error fetching project:", error);
+                return null;
+            }
+
+            const skillsHtml = (project.skills || []).map(skill => `
+            <span class="bg-premium-dark text-premium-light text-xs font-medium px-3 py-1.5 rounded-full border border-premium">
+                <i class="fas fa-tag mr-1 text-theme-gold"></i>${skill}
+            </span>
+        `).join('');
+
+            projectDetailsContainer.innerHTML = `
+            <div class="bg-premium-card border border-premium rounded-xl p-8 card-hover">
+                <div class="flex flex-col sm:flex-row items-start justify-between mb-6 gap-4">
+                    <h1 class="text-4xl font-extrabold gold-gradient-text">${project.title}</h1>
+                    <div class="bg-premium-dark border border-premium rounded-lg p-3 text-center w-full sm:w-auto flex-shrink-0">
+                        <p class="text-premium-gray text-sm">Budget Range</p>
+                        <p class="text-xl font-bold theme-gold">₹${project.budget_min} - ₹${project.budget_max}</p>
+                    </div>
+                </div>
+                <p class="text-premium-light text-lg leading-relaxed mb-6">${project.description}</p>
+                <div class="flex flex-wrap items-center gap-3 mt-6">${skillsHtml}</div>
+                
+                <div class="border-t border-premium mt-8 pt-6">
+    <p class="text-premium-gray text-center text-sm">
+        Need to contact a freelancer during, before or after a project? Email us at <strong class="text-theme-gold-light">thalexa98@gmail.com</strong> or visit our <strong class="font-bold text-theme-gold-light">Contact</strong> section.
+    </p>
+</div>
+            </div>
+        `;
+            return project;
+        }
+
+        function renderStars(rating) {
+            let stars = '';
+            const totalStars = 5;
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 !== 0;
+
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            const emptyStars = totalStars - fullStars - (hasHalfStar ? 1 : 0);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            return `<div class="text-2xl theme-gold">${stars} <span class="text-xl text-premium-light ml-2">(${rating} / 5)</span></div>`;
+        }
+
+        async function fetchAndDisplayFreelancerDetails(freelancerId, bidId, bidAmount, projectStatus) {
+            detailsModalSpinner.classList.remove('hidden');
+            detailsModalContent.innerHTML = '';
+            detailsModalContent.classList.add('hidden');
+
+            const { data, error } = await supabase
+                .from('freelancer_applications')
+                .select('full_name, primary_skill, secondary_skills, experience_years, portfolio_link, work_description, average_rating')
+                .eq('user_id', freelancerId)
+                .single();
+
+            detailsModalSpinner.classList.add('hidden');
+            detailsModalContent.classList.remove('hidden');
+
+            if (error || !data) {
+                console.error("Error fetching freelancer details:", error);
+                detailsModalContent.innerHTML = '<p class="text-red-400">Could not load freelancer details.</p>';
+                return;
+            }
+
+            let contactTitle = 'Not getting trust? Contact the freelancer via us.';
+            let contactDescription = 'If you need to get in touch with the freelancer during the project, please email us and we will coordinate communication for you.';
+
+            if (projectStatus === 'awarded') {
+                contactTitle = 'Wanna know the accountability of project? Contact us.';
+                contactDescription = 'Need an update on your project or have a question? Contact us, and we will coordinate with your freelancer.';
+            }
+
+            detailsModalContent.innerHTML = `
+            <div class="bg-premium-dark border border-premium rounded-lg p-4">
+                <h4 class="text-sm font-bold text-premium-gray uppercase tracking-wider mb-2"><i class="fas fa-user mr-2 theme-gold"></i>Full Name</h4>
+                <p class="text-2xl text-premium-light font-bold">${data.full_name || 'Not provided'}</p>
+            </div>
+        
+            ${data.average_rating ? `
+            <div class="bg-premium-dark border border-premium rounded-lg p-4">
+                <h4 class="text-sm font-bold text-premium-gray uppercase tracking-wider mb-2">Rating</h4>
+                ${renderStars(data.average_rating)}
+            </div>` : ''}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-premium-dark border border-premium rounded-lg p-4">
+                    <h4 class="text-sm font-bold text-premium-gray uppercase tracking-wider mb-2"><i class="fas fa-bolt mr-2 theme-gold"></i>Primary Skill</h4>
+                    <p class="text-xl text-premium-light font-semibold">${data.primary_skill || 'Not provided'}</p>
+                </div>
+                <div class="bg-premium-dark border border-premium rounded-lg p-4">
+                    <h4 class="text-sm font-bold text-premium-gray uppercase tracking-wider mb-2"><i class="fas fa-code-branch mr-2 theme-gold"></i>Secondary Skill</h4>
+                    <p class="text-xl text-premium-light font-semibold">${data.secondary_skills || 'Not provided'}</p>
+                </div>
+            </div>
+
+            <div class="bg-premium-dark border border-premium rounded-lg p-4">
+                <h4 class="text-sm font-bold text-premium-gray uppercase tracking-wider mb-2"><i class="fas fa-briefcase mr-2 theme-gold"></i>Experience</h4>
+                <p class="text-xl text-premium-light font-semibold">${data.experience_years ? data.experience_years + ' years' : 'Not provided'}</p>
+            </div>
+
+            <div class="bg-premium-dark border border-premium rounded-lg p-4">
+                <h4 class="text-sm font-bold text-premium-gray uppercase tracking-wider mb-2"><i class="fas fa-link mr-2 theme-gold"></i>Portfolio</h4>
+                ${data.portfolio_link ? `
+                    <a href="${data.portfolio_link}" target="_blank" rel="noopener noreferrer" class="text-xl text-theme-gold-light font-semibold hover:underline break-all">
+                        ${data.portfolio_link} <i class="fas fa-external-link-alt text-sm ml-1"></i>
+                    </a>` : `
+                    <p class="text-xl text-premium-light font-semibold">Not provided</p>
+                `}
+            </div>
+
+            <div class="bg-premium-dark border border-premium rounded-lg p-4">
+                <h4 class="text-sm font-bold text-premium-gray uppercase tracking-wider mb-2"><i class="fas fa-file-alt mr-2 theme-gold"></i>Work Description</h4>
+                <p class="text-premium-light leading-relaxed whitespace-pre-wrap">${data.work_description || 'Not provided'}</p>
+            </div>
+
+            <div class="bg-premium-dark border border-premium rounded-lg p-6 mt-6">
+                <h4 class="text-xl font-bold gold-gradient-text mb-3">${contactTitle}</h4>
+                <p class="text-premium-gray mb-4 text-sm">
+                    ${contactDescription}
+                </p>
+                <p class="text-premium-light mb-4">
+                    Email us at: <strong class="text-theme-gold-light">thalexa98@gmail.com</strong>
+                </p>
+                <a href="https://thalexa.in/#contact" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="inline-block bg-theme-gold-gradient text-black font-bold py-2 px-6 rounded-lg hover:shadow-lg hover:gold-glow transition-all duration-300">
+                   <i class="fas fa-external-link-alt mr-2"></i> Contact Section
+                </a>
+            </div>
+        `;
+            const originalCard = document.getElementById(`bid-card-${bidId}`);
+            const originalAcceptBtn = originalCard ? originalCard.querySelector('.accept-bid-btn') : null;
+
+            if (originalAcceptBtn) {
+                const footerHtml = `
+                <div class="border-t border-premium mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div>
+                        <p class="text-premium-gray text-sm">Freelancer's Bid:</p>
+                        <p class="text-3xl font-bold theme-gold">₹${bidAmount}</p>
+                    </div>
+                    <button
+                        id="modal-accept-from-details-btn"
+                        class="bg-theme-gold-gradient text-black font-bold py-3 px-6 rounded-lg hover:shadow-lg hover:gold-glow transition-all duration-300 w-full sm:w-auto flex items-center justify-center"
+                    >
+                        <i class="fas fa-check-circle mr-2"></i> Accept This Bid
+                    </button>
+                </div>
+            `;
+                detailsModalContent.insertAdjacentHTML('beforeend', footerHtml);
+
+                document.getElementById('modal-accept-from-details-btn').addEventListener('click', () => {
+                    modalBidAmount.textContent = `₹${bidAmount}`;
+                    modalConfirmBtn.dataset.bidId = bidId;
+
+                    detailsModal.classList.add('hidden');
+                    acceptModal.classList.remove('hidden');
+                });
+            }
+        }
+
+        async function fetchBids(project) {
+            if (!project) {
+                loadingSpinner.style.display = 'none';
+                bidsListContainer.innerHTML = '';
+                return;
+            }
+
+            const { data: bids, error } = await supabase
+                .from('bids')
+                .select('id, bid_amount, freelancer_id, project_id')
+                .eq('project_id', project.id)
+                .order('created_at', { ascending: true });
+
+            loadingSpinner.style.display = 'none';
+
+            if (error) {
+                bidsListContainer.innerHTML = '<div class="bg-red-900 border border-red-700 text-red-300 p-4 rounded-lg text-center">Could not load bids. RLS might be blocking.</div>';
+                console.error("Error fetching bids:", error);
+                return;
+            }
+
+            if (!bids || bids.length === 0) {
+                bidsListContainer.innerHTML = `
+                <div class="bg-premium-card border border-dashed border-premium rounded-xl p-12 text-center">
+                    <i class="fas fa-file-contract text-5xl theme-gold mb-6"></i>
+                    <h3 class="text-2xl font-bold text-premium-light">No bids yet!</h3>
+                    <p class="mt-4 text-premium-gray text-lg">Check back later to see proposals from freelancers.</p>
+                </div>`;
+                return;
+            }
+
+            let bidCardsHtml = '';
+            const isAwarded = project.status === 'awarded';
+            const awardedBidId = project.awarded_bid_id;
+
+            bids.forEach((bid, index) => {
+                const delay = index * 0.1;
+                const isThisTheAwardedBid = isAwarded && bid.id === awardedBidId;
+
+                if (!isAwarded || (isAwarded && isThisTheAwardedBid)) {
+                    let actionElementHtml = '';
+
+                    if (isAwarded) {
+                        if (project.is_completed) {
+                            actionElementHtml = `
+                            <div class="status-indicator status-completed status-pulse">
+                                <i class="fas fa-check-double mr-2"></i> Project Completed
+                            </div>`;
+                        } else {
+                            actionElementHtml = `
+                            <div class="status-indicator status-waiting status-pulse">
+                                <i class="fas fa-cogs mr-2"></i>
+                                <span>Project in Progress</span>
+                            </div>`;
+                        }
+                    } else {
+                        actionElementHtml = `
+                        <button
+                            class="accept-bid-btn bg-theme-gold-gradient text-black font-bold py-3 px-6 rounded-lg hover:shadow-lg hover:gold-glow transition-all duration-300 flex items-center"
+                            data-bid-id="${bid.id}"
+                            data-freelancer-id="${bid.freelancer_id}"
+                            data-bid-amount="${bid.bid_amount}"
+                        >
+                            <i class="fas fa-check-circle mr-2"></i> Accept Bid
+                        </button>`;
+                    }
+
+                    bidCardsHtml += `
+                    <div id="bid-card-${bid.id}" class="bg-premium-card border border-premium rounded-xl p-8 card-hover fade-in" style="animation-delay: ${delay}s">
+                        <div class="flex flex-col sm:flex-row items-start justify-between gap-6">
+                            
+                            <div class="flex-1">
+                                <p class="text-premium-gray">Bid Amount:</p>
+                                <p class="text-3xl font-bold theme-gold">₹${bid.bid_amount}</p>
+                            </div>
+
+                            <div class="w-full sm:w-auto flex flex-col sm:flex-row sm:items-center gap-4">
+                                <button
+                                    class="view-details-btn bg-premium-dark border border-premium text-premium-light font-bold py-3 px-6 rounded-lg hover:border-theme-gold hover:text-theme-gold transition-all duration-300 flex items-center justify-center"
+                                    data-freelancer-id="${bid.freelancer_id}"
+                                    data-bid-id="${bid.id}"
+                                    data-bid-amount="${bid.bid_amount}"
+                                >
+                                    <i class="fas fa-user-circle mr-2"></i> View Freelancer Details
+                                </button>
+                                
+                                ${actionElementHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                }
+            });
+
+            bidsListContainer.innerHTML = bidCardsHtml;
+
+            attachDetailButtonListeners(project);
+            if (!isAwarded) {
+                attachAcceptButtonListeners();
+            }
+        }
+
+        function attachAcceptButtonListeners() {
+            const acceptButtons = document.querySelectorAll('.accept-bid-btn');
+            acceptButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const bidId = button.dataset.bidId;
+                    const freelancerId = button.dataset.freelancerId;
+                    const bidAmount = button.dataset.bidAmount;
+
+                    modalBidAmount.textContent = `₹${bidAmount}`;
+                    modalConfirmBtn.dataset.bidId = bidId;
+
+                    acceptModal.classList.remove('hidden');
+                });
+            });
+        }
+
+        function attachDetailButtonListeners(project) {
+            const detailButtons = document.querySelectorAll('.view-details-btn');
+            detailButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const freelancerId = button.dataset.freelancerId;
+                    const bidId = button.dataset.bidId;
+                    const bidAmount = button.dataset.bidAmount;
+
+                    detailsModal.classList.remove('hidden');
+                    fetchAndDisplayFreelancerDetails(freelancerId, bidId, bidAmount, project.status);
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+
+            // --- Modal Event Listeners ---
+            modalCancelBtn.addEventListener('click', () => {
+                acceptModal.classList.add('hidden');
+            });
+
+            modalCloseSuccessBtn.addEventListener('click', () => {
+                successModal.classList.add('hidden');
+                window.location.reload();
+            });
+
+            detailsModalCloseBtn.addEventListener('click', () => {
+                detailsModal.classList.add('hidden');
+                detailsModalContent.innerHTML = '';
+            });
+
+            detailsModalOverlay.addEventListener('click', () => {
+                detailsModal.classList.add('hidden');
+                detailsModalContent.innerHTML = '';
+            });
+
+            modalConfirmBtn.addEventListener('click', async () => {
+                const bidId = modalConfirmBtn.dataset.bidId;
+                const bidAmount = modalBidAmount.textContent.replace('₹', '');
+
+                if (!bidId) {
+                    alert('Error: No Bid ID found.');
+                    return;
+                }
+                const paymentAmount = parseFloat(bidAmount) * 0.20;
+                console.log(`Redirecting to payment for bid ${bidId} with amount ${paymentAmount}`);
+
+                modalConfirmBtn.disabled = true;
+                modalConfirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Processing...';
+
+                try {
+                    const { data, error } = await supabase.functions.invoke('accept-bid', {
+                        body: { bidId: bidId },
+                    });
+
+                    if (error) throw new Error(error.message);
+
+                    console.log('Function success:', data);
+                    acceptModal.classList.add('hidden');
+                    successModal.classList.remove('hidden');
+
+                } catch (err) {
+                    console.error('Error accepting bid:', err);
+                    alert(`An error occurred: ${err.message}. Please try again.`);
+                } finally {
+                    modalConfirmBtn.disabled = false;
+                    modalConfirmBtn.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Confirm & Pay';
+                }
+            });
+            // --- End Modal Event Listeners ---
+
+            // --- Initial Page Load ---
+            const projectId = getProjectId();
+            if (!projectId) {
+                projectDetailsContainer.innerHTML = '<div class="bg-red-900 border border-red-700 text-red-300 p-4 rounded-lg text-center">No project ID provided in URL.</div>';
+                loadingSpinner.style.display = 'none';
+                return;
+            }
+
+            const projectData = await fetchProjectDetails(projectId);
+            await fetchBids(projectData);
+            // --- End Initial Page Load ---
+        });
+    </script>
+</body>
+
+</html>

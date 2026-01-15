@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Thalexa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        /* General Reset & Body Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Login Container & Card */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-card {
+            background: linear-gradient(145deg, #1a1a1a 0%, #0f0f0f 100%);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(212, 175, 55, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            text-align: center;
+            width: 100%;
+            max-width: 440px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+
+        .login-card h2 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #D4AF37 0%, #F1E5AC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .login-card p {
+            font-size: 16px;
+            color: #cccccc;
+            margin-bottom: 40px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        /* Logo/Brand */
+        .brand {
+            margin-bottom: 30px;
+        }
+
+        .brand-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .brand-logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4);
+        }
+
+        .brand-logo::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D4AF37 0%, #F1E5AC 100%);
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        /* Google Sign-in Button */
+        .google-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 16px 24px;
+            background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 100%);
+            color: #ffffff;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .google-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .google-btn:hover {
+            background: linear-gradient(145deg, #2a2a2a 0%, #222222 100%);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow:
+                0 8px 30px rgba(212, 175, 55, 0.15),
+                0 0 0 1px rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .google-btn:hover::before {
+            left: 100%;
+        }
+
+        .google-btn:active {
+            transform: translateY(0);
+        }
+
+        .google-btn svg {
+            margin-right: 14px;
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) saturate(100%) invert(77%) sepia(39%) saturate(427%) hue-rotate(4deg) brightness(92%) contrast(87%);
+        }
+
+        .google-btn span {
+            color: #F1E5AC;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-text {
+            font-size: 14px;
+            color: #888888;
+            font-weight: 400;
+        }
+
+        /* --- NEW CSS --- */
+        .terms-text {
+            font-size: 13px;
+            color: #888888;
+            font-weight: 400;
+            line-height: 1.5;
+            margin-bottom: 15px; /* Adds space before the next line */
+        }
+        
+        .terms-text a {
+            color: #b0b0b0;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(176, 176, 176, 0.5); /* Subtle underline */
+            transition: all 0.2s ease;
+        }
+        
+        .terms-text a:hover {
+            color: #D4AF37; /* Gold hover color */
+            border-bottom-color: #D4AF37;
+        }
+        /* --- END NEW CSS --- */
+
+
+        /* Loading state */
+        .google-btn.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .google-btn.loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid transparent;
+            border-top: 2px solid #D4AF37;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-container">
+        <div class="login-card">
+            <div class="brand">
+                <div class="brand-logo">
+                    <img src="https://i.ibb.co/HD8NfcmF/thalexa-logo-final.jpg" alt="Thalexa Logo">
+                </div>
+            </div>
+
+            <h2>Welcome to Thalexa</h2>
+            <p>Sign in to access your premium workspace and continue your journey</p>
+
+            <button id="google-login-btn" class="google-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 0 48 48">
+                    <path fill="#FFC107"
+                        d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z">
+                    </path>
+                    <path fill="#FF3D00"
+                        d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z">
+                    </path>
+                    <path fill="#4CAF50"
+                        d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.222,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z">
+                    </path>
+                    <path fill="#1976D2"
+                        d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571l6.19,5.238C39.904,36.336,44,30.836,44,24C44,22.659,43.862,21.35,43.611,20.083z">
+                    </path>
+                </svg>
+                <span>Sign in with Google</span>
+            </button>
+
+            <div class="footer">
+                <p class="terms-text">
+                    By signing in, You agree to our
+                    <a href="https://www.thalexa.in/terms-and-conditions.html" target="_blank">terms and condition</a>,
+                    <a href="https://www.thalexa.in/privacy-policy.html" target="_blank">Privacy policy</a> and
+                    <a href="https://www.thalexa.in/refund-policy.html" target="_blank">refund policy</a>.
+                </p>
+                <p class="footer-text">Secure Authentication Powered by Thalexa</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Initialize Supabase client
+        const supabaseUrl = 'https://jpoyfkuujdlhfbsqmzkp.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impwb3lma3V1amRsaGZic3FtemtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk5MjkxMjAsImV4cCI6MjA3NTUwNTEyMH0.5HxSH9zeDVH3n8pDy6ivAHCxjsDkZhodL8B-TE7DH0c';
+
+        const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+        // Redirect logic
+        const urlParams = new URLSearchParams(window.location.search);
+        const redirectToUrl = urlParams.get('redirectTo');
+
+        let finalRedirectUrl = 'https://www.thalexa.in';
+
+        if (redirectToUrl && redirectToUrl.includes('pro.html')) {
+            finalRedirectUrl = redirectToUrl;
+        }
+
+        const redirectOptions = {
+            redirectTo: finalRedirectUrl
+        };
+
+        // Login functionality
+        const googleLoginButton = document.getElementById('google-login-btn');
+
+        googleLoginButton.addEventListener('click', async () => {
+            try {
+                googleLoginButton.classList.add('loading');
+                googleLoginButton.querySelector('span').textContent = 'Signing in...';
+
+                const { error } = await supabaseClient.auth.signInWithOAuth({
+                    provider: 'google',
+                    options: redirectOptions
+                });
+
+                if (error) {
+                    console.error('Error logging in:', error.message);
+                    alert('Error: ' + error.message);
+                    googleLoginButton.classList.remove('loading');
+                    googleLoginButton.querySelector('span').textContent = 'Sign in with Google';
+                }
+            } catch (error) {
+                console.error('An unexpected error occurred:', error);
+                googleLoginButton.classList.remove('loading');
+                googleLoginButton.querySelector('span').textContent = 'Sign in with Google';
+            }
+        });
+    </script>
+</body>
+
+</html>

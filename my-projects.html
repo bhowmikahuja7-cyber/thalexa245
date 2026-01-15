@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects - Thalexa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+        }
+        .theme-gold { color: #D4AF37; }
+        .bg-theme-gold { background-color: #D4AF37; }
+        .border-theme-gold { border-color: #D4AF37; }
+        .hover-bg-theme-gold-dark:hover { background-color: #b8941f; }
+        .focus-ring-theme-gold:focus { --tw-ring-color: #D4AF37; }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+        .premium-border {
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #FBF6B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .loader {
+            width: 50px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 8px solid #0000;
+            border-right-color: #D4AF37;
+            animation: l2 1s infinite linear;
+            margin: 2rem auto;
+        }
+        @keyframes l2 {to{transform: rotate(1turn)}}
+        .modal-overlay { transition: opacity 0.3s ease-in-out; }
+        .modal-content { transition: transform 0.3s ease-in-out; }
+        .nav-glass {
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .btn-premium {
+            background: linear-gradient(135deg, #D4AF37 0%, #b8941f 100%);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #D4AF37;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .input-premium {
+            background: rgba(30, 30, 30, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .input-premium:focus {
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .toggle-bg:after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            background-color: white;
+            border-radius: 9999px;
+            height: 1.25rem; /* h-5 */
+            width: 1.25rem; /* w-5 */
+            transition: all 0.3s ease;
+        }
+        input:checked + .toggle-bg {
+            background-color: #D4AF37; /* bg-theme-gold */
+        }
+        input:checked + .toggle-bg:after {
+            transform: translateX(100%);
+            left: -2px; /* Offset for transform */
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen">
+
+    <nav class="nav-glass shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="https://www.thalexa.in" class="text-2xl font-bold gold-gradient">Thalexa</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="https://www.thalexa.in/dashboard.html" class="text-gray-300 hover:theme-gold px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Dashboard</a>
+                        <a href="#" class="theme-gold bg-gray-800/50 px-3 py-2 rounded-md text-sm font-medium border border-theme-gold/20" aria-current="page">My Projects</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-12">
+                <div>
+                    <h1 class="text-5xl font-extrabold tracking-tight text-center sm:text-left mb-2">
+                        <span class="gold-gradient">My Projects</span>
+                    </h1>
+                    <p class="text-gray-400 text-center sm:text-left">Manage and track all your creative projects in one place</p>
+                </div>
+                <button id="open-create-modal-btn" class="mt-6 sm:mt-0 w-full sm:w-auto btn-premium text-black font-bold py-3 px-8 rounded-lg transition-all duration-300">
+                    <span class="flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                        </svg>
+                        Post a New Project
+                    </span>
+                </button>
+            </div>
+
+            <div id="my-projects-list" class="space-y-6">
+                <div id="loading-spinner" class="loader"></div>
+            </div>
+        </div>
+    </main>
+    
+    <div id="create-project-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 hidden modal-overlay opacity-0">
+        <div class="gradient-bg premium-border rounded-xl shadow-2xl w-full max-w-2xl mx-auto p-8 modal-content scale-95 overflow-y-auto" style="max-height: 90vh;">
+            <div class="flex justify-between items-center mb-8 pb-4 border-b border-gray-800">
+                <h2 class="text-3xl font-bold gold-gradient">Tell Us About Your Project</h2>
+                <button id="close-modal-btn" class="text-gray-400 hover:text-white text-3xl transition-colors duration-300">&times;</button>
+            </div>
+            <form id="create-project-form">
+                <div class="space-y-6">
+                    <div>
+                        <label for="title" class="block text-sm font-medium text-gray-300 mb-2">Project Title</label>
+                        <input type="text" id="title" name="title" class="w-full input-premium rounded-lg py-3 px-4 text-white focus:outline-none" placeholder="e.g., Logo Design for a Tech Startup" required>
+                    </div>
+                    <div>
+                        <label for="description" class="block text-sm font-medium text-gray-300 mb-2">Project Description</label>
+                        <textarea id="description" name="description" rows="4" class="w-full input-premium rounded-lg py-3 px-4 text-white focus:outline-none" placeholder="Describe your project in detail..." required></textarea>
+                    </div>
+                    <div>
+                        <label for="skills" class="block text-sm font-medium text-gray-300 mb-2">Required Skills</label>
+                        <input type="text" id="skills" name="skills" class="w-full input-premium rounded-lg py-3 px-4 text-white focus:outline-none" placeholder="e.g., Figma, Branding, Illustration" required>
+                        <p class="text-xs text-gray-500 mt-2">Separate skills with a comma.</p>
+                    </div>
+                    
+                    <div>
+                        <label for="bidding_hours" class="block text-sm font-medium text-gray-300 mb-2">Bidding Deadline (in hours) *</label>
+                        <input type="number" id="bidding_hours" name="bidding_hours" class="w-full input-premium rounded-lg py-3 px-4 text-white focus:outline-none" placeholder="e.g., 24 (for 24 hours)" required min="1">
+                        <p class="text-xs text-gray-500 mt-2">Bids will automatically close after this time.</p>
+                    </div>
+
+                    <div>
+                        <label for="estimated_delivery_hours" class="block text-sm font-medium text-gray-300 mb-2">Estimated Delivery Time (in hours) (Optional)</label>
+                        <input type="number" id="estimated_delivery_hours" name="estimated_delivery_hours" class="w-full input-premium rounded-lg py-3 px-4 text-white focus:outline-none" placeholder="e.g., 72 (for 72 hours / 3 days)" min="1">
+                        <p class="text-xs text-gray-500 mt-2">How long you expect the project to take after hiring. Leave blank if flexible.</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <div class="flex-1">
+                            <label for="budget-min" class="block text-sm font-medium text-gray-300 mb-2">Minimum Budget (₹)</label>
+                            <input type="number" id="budget-min" name="budget_min" class="w-full input-premium rounded-lg py-3 px-4 text-white focus:outline-none" placeholder="e.g., 500" required>
+                        </div>
+                        <div class="flex-1">
+                            <label for="budget-max" class="block text-sm font-medium text-gray-300 mb-2">Maximum Budget (₹)</label>
+                            <input type="number" id="budget-max" name="budget_max" class="w-full input-premium rounded-lg py-3 px-4 text-white focus:outline-none" placeholder="e.g., 1500" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 pt-6 border-t border-gray-800">
+                    <button type="submit" id="submit-project-btn" class="w-full btn-premium text-black font-bold py-3.5 px-4 rounded-lg transition-all duration-300">
+                        Post Project
+                    </button>
+                    <p id="form-status-message" class="text-center mt-4 text-sm"></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="close-project-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 hidden modal-overlay opacity-0">
+        <div class="gradient-bg premium-border rounded-xl shadow-2xl w-full max-w-md mx-auto p-8 modal-content scale-95">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-gray-800">
+                <h2 class="text-2xl font-bold gold-gradient">Close Project</h2>
+                <button id="close-confirm-modal-btn" class="text-gray-400 hover:text-white text-2xl transition-colors duration-300">&times;</button>
+            </div>
+            <div class="mb-6">
+                <p class="text-gray-300 mb-4">Are you sure you want to close this project?</p>
+                <p class="text-red-400 font-medium">Once closed, the project cannot be reopened and will no longer accept bids.</p>
+            </div>
+            <div class="flex gap-4">
+                <button id="cancel-close-btn" class="flex-1 bg-gray-700 hover:bg-gray-600 text-white font-medium py-3 px-4 rounded-lg transition-colors duration-300">
+                    Cancel
+                </button>
+                <button id="confirm-close-btn" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-300">
+                    Close Project
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="update-time-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 hidden modal-overlay opacity-0">
+        <div class="gradient-bg premium-border rounded-xl shadow-2xl w-full max-w-md mx-auto p-8 modal-content scale-95">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-gray-800">
+                <h2 class="text-2xl font-bold gold-gradient">Update Deadline</h2>
+                <button id="close-update-time-modal-btn" class="text-gray-400 hover:text-white text-2xl transition-colors duration-300">&times;</button>
+            </div>
+            <form id="update-time-form">
+                <div class="mb-6">
+                    <label for="new_bidding_hours" class="block text-sm font-medium text-gray-300 mb-2">New deadline</label>
+                    <input type="number" id="new_bidding_hours" name="new_bidding_hours" class="w-full input-premium rounded-lg py-3 px-4 text-white focus:outline-none" placeholder="e.g., 24 (for 24 hours)" required min="1">
+                    <p class="text-xs text-gray-500 mt-2">This will set a new deadline from current time.</p>
+                </div>
+                <div class="flex gap-4">
+                    <button type="button" id="cancel-update-time-btn" class="flex-1 bg-gray-700 hover:bg-gray-600 text-white font-medium py-3 px-4 rounded-lg transition-colors duration-300">
+                        Cancel
+                    </button>
+                    <button type="submit" id="confirm-update-time-btn" class="flex-1 btn-premium text-black font-bold py-3 px-4 rounded-lg transition-colors duration-300">
+                        Update Time
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        const SUPABASE_URL = 'https://jpoyfkuujdlhfbsqmzkp.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impwb3lma3V1amRsaGZic3FtemtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk5MjkxMjAsImV4cCI6MjA3NTUwNTEyMH0.5HxSH9zeDVH3n8pDy6ivAHCxjsDkZhodL8B-TE7DH0c';
+
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // DOM Elements
+        const projectsListContainer = document.getElementById('my-projects-list');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const modal = document.getElementById('create-project-modal');
+        const openModalBtn = document.getElementById('open-create-modal-btn');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const projectForm = document.getElementById('create-project-form');
+        const submitBtn = document.getElementById('submit-project-btn');
+        const statusMessage = document.getElementById('form-status-message');
+        
+        // Close Project Modal Elements
+        const closeProjectModal = document.getElementById('close-project-modal');
+        const closeConfirmModalBtn = document.getElementById('close-confirm-modal-btn');
+        const cancelCloseBtn = document.getElementById('cancel-close-btn');
+        const confirmCloseBtn = document.getElementById('confirm-close-btn');
+
+        // Update Time Modal Elements
+        const updateTimeModal = document.getElementById('update-time-modal');
+        const updateTimeForm = document.getElementById('update-time-form');
+        const closeUpdateTimeModalBtn = document.getElementById('close-update-time-modal-btn');
+        const cancelUpdateTimeBtn = document.getElementById('cancel-update-time-btn');
+        const confirmUpdateTimeBtn = document.getElementById('confirm-update-time-btn');
+
+        // State
+        let currentProjectToClose = null;
+        let currentProjectToUpdate = null; 
+
+        // --- Create Modal Logic ---
+        function openModal() {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('.modal-content').classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modal.querySelector('.modal-content').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                projectForm.reset();
+                statusMessage.textContent = '';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Post Project';
+            }, 300);
+        }
+
+        // --- Close Project Modal Functions ---
+        function openCloseProjectModal(projectId) {
+            currentProjectToClose = projectId;
+            closeProjectModal.classList.remove('hidden');
+            setTimeout(() => {
+                closeProjectModal.classList.remove('opacity-0');
+                closeProjectModal.querySelector('.modal-content').classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeCloseProjectModal() {
+            closeProjectModal.classList.add('opacity-0');
+            closeProjectModal.querySelector('.modal-content').classList.add('scale-95');
+            setTimeout(() => {
+                closeProjectModal.classList.add('hidden');
+                currentProjectToClose = null;
+            }, 300);
+        }
+
+        // --- Update Time Modal Functions ---
+        function openUpdateTimeModal(projectId) {
+            currentProjectToUpdate = projectId;
+            updateTimeModal.classList.remove('hidden');
+            setTimeout(() => {
+                updateTimeModal.classList.remove('opacity-0');
+                updateTimeModal.querySelector('.modal-content').classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeUpdateTimeModal() {
+            updateTimeModal.classList.add('opacity-0');
+            updateTimeModal.querySelector('.modal-content').classList.add('scale-95');
+            setTimeout(() => {
+                updateTimeModal.classList.add('hidden');
+                updateTimeForm.reset();
+                currentProjectToUpdate = null;
+                confirmUpdateTimeBtn.disabled = false;
+                confirmUpdateTimeBtn.textContent = 'Update Time';
+            }, 300);
+        }
+
+        // --- Event Listeners (Modals) ---
+        openModalBtn.addEventListener('click', openModal);
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        closeConfirmModalBtn.addEventListener('click', closeCloseProjectModal);
+        cancelCloseBtn.addEventListener('click', closeCloseProjectModal);
+        closeProjectModal.addEventListener('click', (e) => {
+            if (e.target === closeProjectModal) closeCloseProjectModal();
+        });
+
+        // Update Time Modal Event Listeners
+        closeUpdateTimeModalBtn.addEventListener('click', closeUpdateTimeModal);
+        cancelUpdateTimeBtn.addEventListener('click', closeUpdateTimeModal);
+        updateTimeModal.addEventListener('click', (e) => {
+            if (e.target === updateTimeModal) closeUpdateTimeModal();
+        });
+
+        // --- Fetch and Display Client's Projects ---
+        async function fetchAndDisplayMyProjects() {
+            loadingSpinner.style.display = 'block';
+            projectsListContainer.innerHTML = ''; // Clear previous list
+            projectsListContainer.appendChild(loadingSpinner);
+
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) {
+                loadingSpinner.style.display = 'none';
+                projectsListContainer.innerHTML = `
+                    <div class="text-center gradient-bg premium-border rounded-xl p-10 max-w-md mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-500 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                        <h3 class="text-xl font-semibold mb-2">Authentication Required</h3>
+                        <p class="text-gray-400">Please log in to view your projects.</p>
+                    </div>`;
+                return;
+            }
+
+            const { data: projects, error } = await supabase
+                .from('projects')
+                .select('*')
+                .eq('client_id', user.id)
+                .order('created_at', { ascending: false });
+
+            loadingSpinner.style.display = 'none';
+
+            if (error) {
+                console.error('Error fetching projects:', error);
+                projectsListContainer.innerHTML = `
+                    <div class="text-center gradient-bg premium-border rounded-xl p-8 max-w-md mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-red-500 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <h3 class="text-xl font-semibold mb-2">Error Loading Projects</h3>
+                        <p class="text-gray-400">Could not fetch your projects. Please try again later.</p>
+                    </div>`;
+                return;
+            }
+
+            const projectsToClose = [];
+            const now = new Date();
+            
+            if (projects && projects.length > 0) {
+                for (const project of projects) {
+                    if (project.status === 'open' && project.bidding_deadline && new Date(project.bidding_deadline) < now) {
+                        projectsToClose.push(project.id);
+                        project.status = 'closed'; // Update in-memory for immediate correct rendering
+                    }
+                }
+            }
+            
+            if (projectsToClose.length > 0) {
+                supabase.from('projects').update({ status: 'closed' }).in('id', projectsToClose)
+                    .then(({ error }) => {
+                        if (error) {
+                            console.error('Error auto-closing projects:', error.message);
+                            showToast('Error syncing all project statuses', 'error');
+                        }
+                    });
+            }
+
+            if (!projects || projects.length === 0) {
+                projectsListContainer.innerHTML = `
+                    <div class="text-center gradient-bg premium-border rounded-xl p-10 max-w-lg mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-gray-600 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <h3 class="text-2xl font-bold mb-2 theme-gold">No projects yet!</h3>
+                        <p class="mt-2 text-gray-400 mb-6">Start your journey by posting your first project and connecting with talented professionals.</p>
+                        <button id="empty-state-create-btn" class="btn-premium text-black font-bold py-3 px-6 rounded-lg transition-all duration-300">
+                            Create Your First Project
+                        </button>
+                    </div>`;
+                
+                document.getElementById('empty-state-create-btn').addEventListener('click', openModal);
+                return;
+            }
+
+            // --- This function now only calculates time for open projects ---
+            function formatDeadline(deadline) {
+                if (!deadline) return '<span class="text-gray-500">No bidding deadline</span>';
+                
+                const deadlineDate = new Date(deadline);
+                const now = new Date();
+                
+                if (deadlineDate < now) {
+                    return `<span class="text-red-500">Bidding Ended</span>`;
+                }
+                
+                const diffMs = deadlineDate.getTime() - now.getTime();
+                const diffTotalHours = Math.floor(diffMs / (1000 * 60 * 60));
+                const diffDays = Math.floor(diffTotalHours / 24);
+                const diffHours = diffTotalHours % 24;
+
+                if (diffDays > 1) {
+                    return `<span class="text-green-400">Ends in ${diffDays} days, ${diffHours} hours</span>`;
+                } else if (diffTotalHours > 1) {
+                    return `<span class="text-yellow-400">Ends in ${diffTotalHours} hours</span>`;
+                } else if (diffTotalHours === 1) {
+                    return `<span class="text-yellow-400">Ends in 1 hour</span>`;
+                } else {
+                    return `<span class="text-red-400">Ending soon</span>`;
+                }
+            }
+
+            const projectCardsHtml = projects.map(project => {
+                const isProjectOpen = project.status === 'open';
+                
+                const statusClass = isProjectOpen
+                    ? 'bg-green-900/30 text-green-400 border border-green-800/50' 
+                    : project.status === 'awarded'
+                        ? 'bg-yellow-900/30 text-yellow-400 border border-yellow-800/50' 
+                        : 'bg-gray-800/50 text-gray-400 border border-gray-700/50';
+                
+                const skillsDisplay = project.skills && project.skills.length > 0 
+                    ? project.skills.slice(0, 3).join(', ') + (project.skills.length > 3 ? '...' : '')
+                    : 'No skills specified';
+                
+                // --- Bidding Deadline HTML ---
+                let deadlineHtml = '';
+
+                if (project.status === 'open') {
+                    const deadlineDisplay = formatDeadline(project.bidding_deadline); 
+                    deadlineHtml = `
+                        <div class="flex items-center text-sm text-gray-400 mt-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            ${deadlineDisplay}
+                        </div>
+                    `;
+                } else if (project.status === 'awarded') {
+                    deadlineHtml = `
+                        <div class="flex items-center text-sm text-yellow-400 mt-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                            Project Awarded
+                        </div>
+                    `;
+                } else if (project.status === 'closed') {
+                    deadlineHtml = `
+                        <div class="flex items-center text-sm text-gray-500 mt-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd" />
+                            </svg>
+                            Bidding Closed
+                        </div>
+                    `;
+                }
+
+                // --- NEW: Estimated Delivery Time HTML ---
+                let deliveryTimeHtml = '';
+                if (project.estimated_delivery_hours) {
+                    let timeString = '';
+                    if (project.estimated_delivery_hours >= 24) {
+                        const days = Math.floor(project.estimated_delivery_hours / 24);
+                        const remainingHours = project.estimated_delivery_hours % 24;
+                        timeString = `${days} day${days > 1 ? 's' : ''}`;
+                        if (remainingHours > 0) {
+                            timeString += ` ${remainingHours} hr${remainingHours > 1 ? 's' : ''}`;
+                        }
+                    } else {
+                        timeString = `${project.estimated_delivery_hours} hr${project.estimated_delivery_hours > 1 ? 's' : ''}`;
+                    }
+                    
+                    deliveryTimeHtml = `
+                    <div class="flex items-center text-sm text-gray-400 mt-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        Est. Delivery: ${timeString}
+                    </div>
+                    `;
+                }
+                // --- END NEW SECTION ---
+
+                return `
+                    <div class="gradient-bg premium-border rounded-xl p-6 card-hover">
+                        <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between">
+                                    <h2 class="text-2xl font-bold theme-gold mb-2">${project.title}</h2>
+                                    <span class="text-xs font-medium px-3 py-1 rounded-full ${statusClass} project-status-badge">${project.status.toUpperCase()}</span>
+                                </div>
+                                <p class="text-gray-300 mb-4 line-clamp-2">${project.description}</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="text-sm bg-gray-800/50 text-gray-300 px-3 py-1 rounded-full">${skillsDisplay}</span>
+                                </div>
+                                <div class="flex items-center text-sm text-gray-400">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    Budget: ₹${project.budget_min} - ₹${project.budget_max}
+                                </div>
+                                ${deliveryTimeHtml} ${deadlineHtml} 
+                            </div>
+                            
+                            <div class="flex flex-col items-stretch sm:items-end gap-3 w-full sm:w-auto">
+                                <a href="/project-bids.html?id=${project.id}" class="flex-1 sm:flex-none bg-gray-800/50 hover:bg-gray-700/70 text-white font-medium py-2.5 px-4 rounded-lg transition-colors duration-300 text-center border border-gray-700/50 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                    </svg>
+                                    View Bids
+                                </a>
+                                
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    ${isProjectOpen ? 
+                                        `
+                                        <button class="update-time-btn btn-secondary font-medium py-2.5 px-4 rounded-lg text-center flex items-center justify-center" data-project-id="${project.id}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                            Update Time
+                                        </button>
+                                        <button class="close-project-btn bg-red-600 hover:bg-red-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors duration-300 text-center border border-red-700/50 flex items-center justify-center" data-project-id="${project.id}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                            </svg>
+                                            Close
+                                        </button>
+                                        ` 
+                                        : 
+                                        `<button class="bg-gray-600 text-gray-400 font-medium py-2.5 px-4 rounded-lg text-center border border-gray-700/50 flex items-center justify-center cursor-not-allowed" disabled>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                            </svg>
+                                            Project Closed
+                                        </button>`
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            projectsListContainer.innerHTML = projectCardsHtml;
+            
+            // Attach listeners to the project card buttons
+            attachCardButtonListeners(); 
+        }
+
+        // --- Attach Listeners for Card Buttons ---
+        function attachCardButtonListeners() { 
+            // Listener for "Close Project"
+            const closeButtons = document.querySelectorAll('.close-project-btn');
+            closeButtons.forEach(button => {
+                button.addEventListener('click', handleCloseProjectClick);
+            });
+
+            // Listener for "Update Time"
+            const updateTimeButtons = document.querySelectorAll('.update-time-btn');
+            updateTimeButtons.forEach(button => {
+                button.addEventListener('click', handleUpdateTimeClick);
+            });
+        }
+
+        // --- Handle Button Clicks ---
+        function handleCloseProjectClick(e) {
+            const projectId = e.currentTarget.dataset.projectId;
+            openCloseProjectModal(projectId);
+        }
+
+        function handleUpdateTimeClick(e) {
+            const projectId = e.currentTarget.dataset.projectId;
+            openUpdateTimeModal(projectId);
+        }
+
+        // --- Handle Project Closure Confirmation ---
+        confirmCloseBtn.addEventListener('click', async () => {
+            if (!currentProjectToClose) return;
+            
+            confirmCloseBtn.disabled = true;
+            confirmCloseBtn.textContent = 'Closing...';
+            
+            try {
+                const { error } = await supabase
+                    .from('projects')
+                    .update({ status: 'closed' })
+                    .eq('id', currentProjectToClose);
+
+                if (error) {
+                    throw error;
+                }
+                closeCloseProjectModal();
+                fetchAndDisplayMyProjects();
+                showToast('Project closed successfully', 'success');
+                
+            } catch (error) {
+                console.error('Error closing project:', error);
+                showToast('Failed to close project. Please try again.', 'error');
+            } finally {
+                confirmCloseBtn.disabled = false;
+                confirmCloseBtn.textContent = 'Close Project';
+            }
+        });
+
+        // --- Handle Time Update Confirmation ---
+        updateTimeForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentProjectToUpdate) return;
+
+            const formData = new FormData(updateTimeForm);
+            const hours = parseFloat(formData.get('new_bidding_hours'));
+
+            if (!hours || hours <= 0) {
+                showToast('Please enter a valid number of hours.', 'error');
+                return;
+            }
+
+            // Calculate the new deadline
+            const newDeadline = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();
+
+            confirmUpdateTimeBtn.disabled = true;
+            confirmUpdateTimeBtn.textContent = 'Updating...';
+
+            try {
+                const { error } = await supabase
+                    .from('projects')
+                    .update({ bidding_deadline: newDeadline })
+                    .eq('id', currentProjectToUpdate);
+                
+                if (error) {
+                    throw error;
+                }
+
+                closeUpdateTimeModal();
+                fetchAndDisplayMyProjects(); // Refresh list
+                showToast('Project deadline updated!', 'success');
+
+            } catch (error) {
+                console.error('Error updating deadline:', error);
+                showToast('Failed to update deadline. Please try again.', 'error');
+            } finally {
+                confirmUpdateTimeBtn.disabled = false;
+                confirmUpdateTimeBtn.textContent = 'Update Time';
+            }
+        });
+
+        // --- Form Submission Logic (Create Project) ---
+        projectForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Posting...';
+            statusMessage.textContent = '';
+
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) {
+                statusMessage.textContent = 'Error: You must be logged in.';
+                statusMessage.className = 'text-center mt-3 text-sm text-red-400';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Post Project';
+                return;
+            }
+            
+            const formData = new FormData(projectForm);
+            const skillsString = formData.get('skills');
+            const skills = skillsString.split(',').map(skill => skill.trim()).filter(skill => skill);
+
+            const biddingHours = parseFloat(formData.get('bidding_hours'));
+            const bidding_deadline = new Date(Date.now() + biddingHours * 60 * 60 * 1000).toISOString();
+
+            // NEW: Get optional estimated delivery hours
+            const estimatedHours = formData.get('estimated_delivery_hours');
+
+            const projectData = {
+                title: formData.get('title'),
+                description: formData.get('description'),
+                budget_min: formData.get('budget_min'),
+                budget_max: formData.get('budget_max'),
+                skills,
+                client_id: user.id,
+                status: 'open',
+                bidding_deadline: bidding_deadline,
+                // NEW: Add to object. Send null if empty, otherwise send the number.
+                estimated_delivery_hours: estimatedHours ? parseInt(estimatedHours, 10) : null
+            };
+
+            const { error } = await supabase.from('projects').insert([projectData]);
+
+            if (error) {
+                console.error('Error creating project:', error);
+                statusMessage.textContent = `Error: ${error.message}`;
+                statusMessage.className = 'text-center mt-3 text-sm text-red-400';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Post Project';
+            } else {
+                statusMessage.textContent = 'Success! Your project has been posted.';
+                statusMessage.className = 'text-center mt-3 text-sm text-green-400';
+                setTimeout(() => {
+                    closeModal();
+                    fetchAndDisplayMyProjects();
+                }, 1500);
+            }
+        });
+
+        // --- Toast Notification Function ---
+        function showToast(message, type = 'info') {
+            const existingToast = document.getElementById('custom-toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+
+            const toast = document.createElement('div');
+            toast.id = 'custom-toast';
+            toast.className = `fixed top-4 right-4 z-[100] px-6 py-3 rounded-lg shadow-lg transition-all duration-300 transform translate-x-full ${
+                type === 'success' ? 'bg-green-600 text-white' : 
+                type === 'error' ? 'bg-red-600 text-white' : 
+                'bg-blue-600 text-white'
+            }`;
+            toast.textContent = message;
+
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-x-full');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Initial Load
+        document.addEventListener('DOMContentLoaded', fetchAndDisplayMyProjects);
+    </script>
+</body>
+</html>

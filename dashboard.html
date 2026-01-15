@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Thalexa</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #0a0a0a;
+            --secondary-bg: #1a1a1a;
+            --gold: #D4AF37;
+            --gold-light: #F1E5AC;
+            --text-light: #e0e0e0;
+            --accent: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, #1a1a1a 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, var(--secondary-bg) 0%, #151515 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .profile-card {
+            text-align: center;
+            padding-bottom: 25px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .profile-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            margin-bottom: 20px;
+        }
+
+        #user-name {
+            font-size: 24px;
+            color: var(--gold-light);
+            margin: 0 0 8px 0;
+            font-weight: 600;
+        }
+
+        #user-email {
+            font-size: 14px;
+            color: var(--text-light);
+            opacity: 0.8;
+        }
+
+        .support-message {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .support-message p {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .support-email {
+            color: var(--gold-light);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: default;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-button {
+            text-decoration: none;
+            color: var(--text-light);
+            padding: 15px 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            cursor: pointer;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 16px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-button:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .edit-button {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.1) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .edit-button:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.3) 0%, rgba(212, 175, 55, 0.2) 100%);
+        }
+
+        .main-content {
+            background: linear-gradient(180deg, var(--secondary-bg) 0%, #151515 100%);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .tab-buttons {
+            display: flex;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            padding: 18px 30px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dashboard-header {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 32px;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        .cta-button {
+            background: var(--gold);
+            color: var(--primary-bg);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--accent) 0%, #2a2a2a 100%);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .stat-card h3 {
+            margin: 0 0 15px 0;
+            color: var(--text-light);
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .stat-card p {
+            margin: 0;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .no-projects {
+            color: #888;
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            opacity: 0.7;
+        }
+
+        /* Onboarding Styles */
+        .onboarding-prompt {
+            text-align: center;
+            animation: fadeIn 0.6s ease;
+            padding: 20px 0;
+        }
+
+        .onboarding-prompt>p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .onboarding-options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .option-card {
+            background: linear-gradient(135deg, var(--accent) 0%, #2a2a2a 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            padding: 25px 30px;
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            text-decoration: none;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .option-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .option-card i {
+            font-size: 28px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .option-card h3 {
+            font-size: 20px;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        .option-card p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* --- MODAL STYLES --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--secondary-bg);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 16px;
+            padding: 30px 40px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-content h2 {
+            color: var(--gold-light);
+            font-size: 24px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .modal-close:hover {
+            color: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--primary-bg);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group .cta-button {
+            width: 100%;
+            font-size: 16px;
+        }
+
+        /* Pending Review State */
+        .pending-review {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+        }
+        .pending-review i {
+            font-size: 32px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        .pending-review h3 {
+            font-size: 22px;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+        .pending-review p {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Profile Information Styles */
+        .profile-info-section {
+            margin-bottom: 40px;
+        }
+
+        .top-fields-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .top-field-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .top-field-card .field-label {
+            font-size: 14px;
+            color: var(--text-light);
+            opacity: 0.8;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .top-field-card .field-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold-light);
+            line-height: 1.3;
+        }
+
+        .portfolio-link {
+            font-size: 16px !important;
+            word-break: break-all;
+            text-decoration: underline;
+        }
+
+        .other-info-section {
+            background: linear-gradient(135deg, var(--accent) 0%, #2a2a2a 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .other-info-section h3 {
+            color: var(--gold-light);
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .other-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .other-info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .other-info-label {
+            font-size: 14px;
+            color: var(--text-light);
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        .other-info-value {
+            font-size: 16px;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        .empty-field {
+            color: #888 !important;
+            font-style: italic;
+        }
+
+        /* Edit Modal Styles */
+        .edit-pending-notice {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .edit-pending-notice p {
+            font-size: 14px;
+            color: var(--gold-light);
+            margin: 0;
+        }
+
+        .pending-edit-section {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .pending-edit-section h4 {
+            color: var(--gold-light);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .pending-edit-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .pending-edit-item:last-child {
+            border-bottom: none;
+        }
+
+        .pending-edit-label {
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .pending-edit-value {
+            color: var(--gold-light);
+        }
+
+        .waiting-text {
+            color: var(--gold);
+            font-style: italic;
+            text-align: center;
+            padding: 10px;
+        }
+
+        @media (max-width: 992px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .main-content {
+                padding: 25px;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+
+            .top-fields-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .other-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="profile-card">
+                <img id="profile-pic" src="https://placehold.co/100x100/0a0a0a/D4AF37?text=U" alt="User Avatar">
+                <h2 id="user-name">Hey there</h2>
+                <p id="user-email">Loading...</p>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-button edit-button" id="edit-profile-button">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </button>
+                <a href="https://youtube.com/embed/QKJ9OScvxlI" target="_blank" class="nav-button">
+                    <i class="fas fa-user-tie"></i> How to start as a freelancer
+                </a>
+                <a href="https://youtube.com/embed/O4bFu23D5E4" target="_blank" class="nav-button">
+                    <i class="fas fa-search-dollar"></i> How to start as a client
+                </a>
+                <button class="nav-button" id="logout-button">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </nav>
+            <div class="support-message">
+                <p>For any query, email us at:</p><span class="support-email"><i class="fas fa-envelope"></i>
+                    thalexa98@gmail.com</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div id="initial-onboarding-container"></div>
+
+            <div id="full-dashboard-container" style="display: none;">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="freelancer">Freelancer Dashboard</button>
+                    <button class="tab-btn" data-tab="client">Client Dashboard</button>
+                </div>
+
+                <div id="freelancer" class="tab-content active">
+                    <div id="freelancer-onboarding-prompt" class="onboarding-prompt" style="display: none;">
+                    </div>
+                    <div id="freelancer-dashboard-content" style="display: none;">
+                        <div class="dashboard-header">
+                            <div>
+                                <h2>Freelancer Dashboard</h2>
+                                <p>Manage your projects and profile</p>
+                            </div>
+                            <a href="bids.html" class="cta-button">Find & Bid on Projects</a>
+                        </div>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h3>Projects Completed</h3>
+                                <p id="freelancer-completed-count">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Active Projects</h3>
+                                <p id="freelancer-active-count">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Payment received (₹)</h3>
+                                <p id="freelancer-revenue-received">0.00</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Payment Pending (₹)</h3>
+                                <p id="freelancer-payment-left">0.00</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Average Rating (★)</h3>
+                                <p id="freelancer-rating">0.0</p>
+                            </div>
+                        </div>
+
+                        <div class="profile-info-section">
+                            <h3 class="section-title">Your Profile Information</h3>
+                            
+                            <div class="top-fields-grid" id="freelancer-top-fields">
+                            </div>
+                            
+                            <div class="other-info-section">
+                                <h3>Other Information</h3>
+                                <div class="other-info-grid" id="freelancer-other-info">
+                                </div>
+                            </div>
+
+                            <div id="freelancer-pending-edit" style="display: none;">
+                                <h3 class="section-title">Pending Edit Request</h3>
+                                <div class="pending-edit-section">
+                                    <div id="freelancer-pending-edit-content">
+                                    </div>
+                                    <p class="waiting-text"><i class="fas fa-clock"></i> Waiting for admin approval. You cannot submit new edits until this is processed.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="section-title">Your Project List</h3>
+                        <ul id="freelancer-projects" class="project-list"></ul>
+                    </div>
+                </div>
+
+                <div id="client" class="tab-content">
+                    <div id="client-onboarding-prompt" class="onboarding-prompt" style="display: none;">
+                    </div>
+                    <div id="client-dashboard-content" style="display: none;">
+                        <div class="dashboard-header">
+                            <div>
+                                <h2>Client Dashboard</h2>
+                                <p>Manage your posted projects and profile</p>
+                            </div>
+                            <a href="my-projects.html" class="cta-button">Create & Manage Projects</a>
+                        </div>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h3>Projects Posted</h3>
+                                <p id="client-projects-posted">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Active Projects</h3>
+                                <p id="client-active-count">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Completed Projects</h3>
+                                <p id="client-completed-count">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Total Spent (₹)</h3>
+                                <p id="client-total-spent">0.00</p>
+                            </div>
+                        </div>
+
+                        <div class="profile-info-section">
+                            <h3 class="section-title">Your Profile Information</h3>
+                            
+                            <div class="top-fields-grid" id="client-top-fields">
+                            </div>
+                            
+                            <div class="other-info-section">
+                                <h3>Other Information</h3>
+                                <div class="other-info-grid" id="client-other-info">
+                                </div>
+                            </div>
+
+                            <div id="client-pending-edit" style="display: none;">
+                                <h3 class="section-title">Pending Edit Request</h3>
+                                <div class="pending-edit-section">
+                                    <div id="client-pending-edit-content">
+                                    </div>
+                                    <p class="waiting-text"><i class="fas fa-clock"></i> Waiting for admin approval. You cannot submit new edits until this is processed.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="section-title">Your Project List</h3>
+                        <ul id="client-projects" class="project-list"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="freelancer-modal" class="modal-overlay">
+    <div class="modal-content">
+        <i class="fas fa-times modal-close"></i>
+        <h2>Become a Freelancer</h2>
+
+        <p style="font-size: 14px; color: #888; margin-bottom: 10px;">*marked questions are compulsory</p>
+
+        <form id="freelancer-form">
+            <div class="form-group">
+                <label for="f-full-name">Full Name*</label>
+                <input type="text" id="f-full-name" placeholder="e.g. Bhowmik Ahuja" required>
+            </div>
+
+            <div class="form-group">
+                <label for="f-whatsapp">WhatsApp Number*</label>
+                <input type="tel" id="f-whatsapp" placeholder="e.g. +91 12345 67890" required>
+            </div>
+
+            <div class="form-group">
+                <label for="f-experience">Months of Experience*</label>
+                <input type="number" id="f-experience" placeholder="e.g. 3" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label for="f-primary-skill">Primary Skill*</label>
+                <input type="text" id="f-primary-skill" placeholder="e.g. Web Developer" required>
+            </div>
+
+            <div class="form-group">
+                <label for="f-secondary-skills">Secondary Skills (comma-separated)</label>
+                <input type="text" id="f-secondary-skills" placeholder="e.g. UI/UX Design, SEO, Copywriting">
+            </div>
+
+            <div class="form-group">
+                <label for="f-linkedin">LinkedIn Profile URL</label>
+                <input type="url" id="f-linkedin" placeholder="https://linkedin.com/in/your-profile">
+            </div>
+
+            <div class="form-group">
+                <label for="f-portfolio">Portfolio Link (Google Drive, Behance, etc.)</label>
+                <input type="url" id="f-portfolio" placeholder="Provide link with access to everyone">
+            </div>
+
+            <div class="form-group">
+                <label for="f-work-desc">Describe your past work</label>
+                <textarea id="f-work-desc" placeholder="Briefly describe your best projects..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" id="freelancer-submit-btn" class="cta-button">Submit Application</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+            <div id="client-modal" class="modal-overlay">
+                <div class="modal-content">
+                    <i class="fas fa-times modal-close"></i>
+                    <h2>Become a Client</h2>
+                    <form id="client-form">
+                        <div class="form-group">
+                            <label for="c-full-name">Full Name</label>
+                            <input type="text" id="c-full-name" placeholder="e.g. Bhowmik Ahuja" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="c-whatsapp">WhatsApp Number</label>
+                            <input type="tel" id="c-whatsapp" placeholder="e.g. +91 12345 67890" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="c-company-name">Company Name (Optional)</label>
+                            <input type="text" id="c-company-name" placeholder="e.g. Thalexa">
+                        </div>
+                        <div class="form-group">
+                            <label for="c-company-website">Company Website (Optional)</label>
+                            <input type="url" id="c-company-website" placeholder="https://www.thalexa.in">
+                        </div>
+                        <div class="form-group">
+                            <label for="c-role">Your Role / Designation</label>
+                            <input type="text" id="c-role" placeholder="e.g. Founder, CEO, Manager" required>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" id="client-submit-btn" class="cta-button">Submit Application</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="edit-profile-modal" class="modal-overlay">
+                <div class="modal-content">
+                    <i class="fas fa-times modal-close"></i>
+                    <h2>Edit Profile Information</h2>
+                    <div id="edit-pending-notice" class="edit-pending-notice" style="display: none;">
+                        <p><i class="fas fa-clock"></i> You have a pending edit request. Wait for admin approval before submitting new changes.</p>
+                    </div>
+                    <form id="edit-profile-form">
+                        <div class="form-group">
+                            <label for="edit-field">Field to Edit</label>
+                            <input type="text" id="edit-field" placeholder="e.g. LinkedIn Profile, Portfolio Link, etc." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-value">New Value</label>
+                            <input type="text" id="edit-value" placeholder="Enter the updated information" required>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" id="edit-submit-btn" class="cta-button">Submit Edit Request</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const supabaseUrl = 'https://jpoyfkuujdlhfbsqmzkp.supabase.co';
+            const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impwb3lma3V1amRsaGZic3FtemtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk5MjkxMjAsImV4cCI6MjA3NTUwNTEyMH0.5HxSH9zeDVH3n8pDy6ivAHCxjsDkZhodL8B-TE7DH0c';
+            const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+            // --- Main Page Elements ---
+            const initialOnboardingContainer = document.getElementById('initial-onboarding-container');
+            const fullDashboardContainer = document.getElementById('full-dashboard-container');
+
+            const freelancerPrompt = document.getElementById('freelancer-onboarding-prompt');
+            const freelancerContent = document.getElementById('freelancer-dashboard-content');
+            const clientPrompt = document.getElementById('client-onboarding-prompt');
+            const clientContent = document.getElementById('client-dashboard-content');
+
+            // --- Modal Elements ---
+            const freelancerModal = document.getElementById('freelancer-modal');
+            const clientModal = document.getElementById('client-modal');
+            const editProfileModal = document.getElementById('edit-profile-modal');
+            const freelancerForm = document.getElementById('freelancer-form');
+            const clientForm = document.getElementById('client-form');
+            const editProfileForm = document.getElementById('edit-profile-form');
+            
+            let currentUser; // Store the user session
+            let currentUserRole = null; // 'freelancer' or 'client'
+
+            // --- Modal Open/Close Logic ---
+            const openModal = (modal) => modal.classList.add('active');
+            const closeModal = (modal) => modal.classList.remove('active');
+
+            document.querySelectorAll('.modal-close').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    closeModal(freelancerModal);
+                    closeModal(clientModal);
+                    closeModal(editProfileModal);
+                });
+            });
+
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) {
+                        closeModal(overlay);
+                    }
+                });
+            });
+
+            // --- Edit Profile Functionality ---
+            document.getElementById('edit-profile-button').addEventListener('click', async () => {
+                if (!currentUser) return;
+
+                // Determine which role the user has
+                const [freelancerAppRes, clientAppRes] = await Promise.all([
+                    supabaseClient.from('freelancer_applications').select('*').eq('user_id', currentUser.id).single(),
+                    supabaseClient.from('client_applications').select('*').eq('user_id', currentUser.id).single()
+                ]);
+
+                const freelancerData = freelancerAppRes.data;
+                const clientData = clientAppRes.data;
+
+                if (freelancerData && freelancerData.is_approved) {
+                    currentUserRole = 'freelancer';
+                    await setupEditModal(freelancerData, 'freelancer');
+                } else if (clientData && clientData.is_approved) {
+                    currentUserRole = 'client';
+                    await setupEditModal(clientData, 'client');
+                } else {
+                    alert('You need to have an approved profile to edit information.');
+                    return;
+                }
+
+                openModal(editProfileModal);
+            });
+
+            const setupEditModal = async (userData, role) => {
+                const editPendingNotice = document.getElementById('edit-pending-notice');
+                const editFieldInput = document.getElementById('edit-field');
+                const editValueInput = document.getElementById('edit-value');
+                const editSubmitBtn = document.getElementById('edit-submit-btn');
+                
+                // Clear previous values
+                editFieldInput.value = '';
+                editValueInput.value = '';
+
+                // Check if there's already a pending edit that hasn't been approved
+                if (userData.pending_edit_field && !userData.edit_approved) {
+                    editPendingNotice.style.display = 'block';
+                    editFieldInput.disabled = true;
+                    editValueInput.disabled = true;
+                    editSubmitBtn.disabled = true;
+                    editSubmitBtn.textContent = 'Wait for Pending Update';
+                } else {
+                    editPendingNotice.style.display = 'none';
+                    editFieldInput.disabled = false;
+                    editValueInput.disabled = false;
+                    editSubmitBtn.disabled = false;
+                    editSubmitBtn.textContent = 'Submit Edit Request';
+                }
+            };
+
+            // Handle edit form submission
+            editProfileForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!currentUser || !currentUserRole) return;
+
+                const submitBtn = document.getElementById('edit-submit-btn');
+                const fieldToEdit = document.getElementById('edit-field').value;
+                const newValue = document.getElementById('edit-value').value;
+
+                if (!fieldToEdit || !newValue) {
+                    alert('Please enter both field name and new value.');
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Submitting...';
+
+                try {
+                    const tableName = currentUserRole === 'freelancer' ? 'freelancer_applications' : 'client_applications';
+                    
+                    const { error } = await supabaseClient
+                        .from(tableName)
+                        .update({
+                            pending_edit_field: fieldToEdit,
+                            pending_edit_value: newValue,
+                            edit_approved: false // Reset approval status when new edit is submitted
+                        })
+                        .eq('user_id', currentUser.id);
+
+                    if (error) throw error;
+                    
+                    alert('Edit request submitted successfully! Wait for admin approval.');
+                    closeModal(editProfileModal);
+                    await initializeDashboard(); // Refresh dashboard
+
+                } catch (error) {
+                    alert(`Error submitting edit request: ${error.message}`);
+                    console.error('Edit Error:', error);
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit Edit Request';
+                }
+            });
+
+            // --- Form Submission Handlers ---
+            const handleFreelancerSubmit = async (e) => {
+                e.preventDefault();
+                if (!currentUser) return;
+
+                const submitBtn = document.getElementById('freelancer-submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Submitting...';
+
+                try {
+                    const applicationData = {
+                        user_id: currentUser.id,
+                        full_name: document.getElementById('f-full-name').value,
+                        whatsapp_number: document.getElementById('f-whatsapp').value,
+                        experience_years: parseInt(document.getElementById('f-experience').value),
+                        primary_skill: document.getElementById('f-primary-skill').value,
+                        secondary_skills: document.getElementById('f-secondary-skills').value,
+                        linkedin_profile: document.getElementById('f-linkedin').value,
+                        portfolio_link: document.getElementById('f-portfolio').value,
+                        work_description: document.getElementById('f-work-desc').value,
+                    };
+
+                    const { error } = await supabaseClient
+                        .from('freelancer_applications')
+                        .insert(applicationData);
+
+                    if (error) throw error;
+                    
+                    closeModal(freelancerModal);
+                    await initializeDashboard(); // Reload dashboard to show pending state
+
+                } catch (error) {
+                    alert(`Error submitting application: ${error.message}`);
+                    console.error('Submit Error:', error);
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit Application';
+                }
+            };
+
+            const handleClientSubmit = async (e) => {
+                e.preventDefault();
+                if (!currentUser) return;
+
+                const submitBtn = document.getElementById('client-submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Submitting...';
+
+                try {
+                    const applicationData = {
+                        user_id: currentUser.id,
+                        full_name: document.getElementById('c-full-name').value,
+                        whatsapp_number: document.getElementById('c-whatsapp').value,
+                        company_name: document.getElementById('c-company-name').value,
+                        company_website: document.getElementById('c-company-website').value,
+                        role: document.getElementById('c-role').value,
+                    };
+
+                    const { error } = await supabaseClient
+                        .from('client_applications')
+                        .insert(applicationData);
+
+                    if (error) throw error;
+                    
+                    closeModal(clientModal);
+                    await initializeDashboard(); // Reload dashboard to show pending state
+
+                } catch (error) {
+                    alert(`Error submitting application: ${error.message}`);
+                    console.error('Submit Error:', error);
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit Application';
+                }
+            };
+            
+            freelancerForm.addEventListener('submit', handleFreelancerSubmit);
+            clientForm.addEventListener('submit', handleClientSubmit);
+
+            // --- TAB SWITCHING ---
+            document.querySelectorAll('.tab-btn').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    document.getElementById(tab.dataset.tab).classList.add('active');
+                });
+            });
+
+            // --- Data Rendering ---
+            const renderList = (elementId, data) => {
+                const list = document.getElementById(elementId);
+                const placeholder = `<p class="no-projects">${elementId.includes('freelancer') ? 'No projects found.' : 'No projects posted.'}</p>`;
+                list.innerHTML = !data || data.length === 0 ? placeholder : data.map(item => `<li class="project-item">${item.title} <span class="status">${item.status}</span></li>`).join('');
+            };
+
+            // --- Profile Information Display Functions ---
+            const renderFreelancerProfileInfo = (freelancerData) => {
+                if (!freelancerData) return;
+                
+                // Populating stats from freelancerData
+                document.getElementById('freelancer-completed-count').textContent = freelancerData.projects_completed_count || 0;
+                document.getElementById('freelancer-active-count').textContent = freelancerData.active_projects_count || 0;
+                document.getElementById('freelancer-revenue-received').textContent = (freelancerData.total_revenue_received || 0).toFixed(2);
+                document.getElementById('freelancer-payment-left').textContent = (freelancerData.total_payment_left || 0).toFixed(2);
+                document.getElementById('freelancer-rating').textContent = (freelancerData.average_rating || 0).toFixed(1);
+
+                // Define top 5 important fields (large display)
+                const topFields = [
+                    { 
+                        label: 'Primary Skill', 
+                        value: freelancerData.primary_skill, 
+                        icon: 'fas fa-star' 
+                    },
+                    { 
+                        label: 'Experience', 
+                        value: `${freelancerData.experience_years || 0} years`, 
+                        icon: 'fas fa-briefcase' 
+                    },
+                    { 
+                        label: 'Portfolio', 
+                        value: freelancerData.portfolio_link, 
+                        icon: 'fas fa-link',
+                        isLink: true 
+                    },
+                    { 
+                        label: 'Status', 
+                        value: freelancerData.is_approved ? 'Approved' : 'Pending Review', 
+                        icon: 'fas fa-check-circle' 
+                    },
+                    { 
+                        label: 'Rating', 
+                        value: freelancerData.average_rating ? `${freelancerData.average_rating.toFixed(1)} ★` : 'Not rated', 
+                        icon: 'fas fa-star' 
+                    }
+                ];
+
+                // Define other fields
+                const otherFields = [
+                    { label: 'Full Name', value: freelancerData.full_name },
+                    { label: 'WhatsApp', value: freelancerData.whatsapp_number },
+                    { label: 'Secondary Skills', value: freelancerData.secondary_skills || 'Not specified' },
+                    { label: 'LinkedIn', value: freelancerData.linkedin_profile || 'Not provided' },
+                    { label: 'Work Description', value: freelancerData.work_description || 'Not provided' }
+                ];
+
+                // Render top fields
+                const topFieldsContainer = document.getElementById('freelancer-top-fields');
+                topFieldsContainer.innerHTML = topFields.map(field => `
+                    <div class="top-field-card">
+                        <i class="${field.icon}"></i>
+                        <div class="field-label">${field.label}</div>
+                        <div class="field-value ${!field.value || field.value === 'Not provided' ? 'empty-field' : ''} ${field.isLink ? 'portfolio-link' : ''}">
+                            ${field.isLink && field.value ? 
+                                `<a href="${field.value}" target="_blank" style="color: var(--gold-light);">View Portfolio</a>` : 
+                                (field.value || 'Not provided')}
+                        </div>
+                    </div>
+                `).join('');
+
+                // Render other fields
+                const otherInfoContainer = document.getElementById('freelancer-other-info');
+                otherInfoContainer.innerHTML = otherFields.map(field => `
+                    <div class="other-info-item">
+                        <div class="other-info-label">${field.label}</div>
+                        <div class="other-info-value ${!field.value || field.value === 'Not provided' ? 'empty-field' : ''}">
+                            ${field.value || 'Not provided'}
+                        </div>
+                    </div>
+                `).join('');
+
+                // Handle pending edit section
+                const pendingEditSection = document.getElementById('freelancer-pending-edit');
+                const pendingEditContent = document.getElementById('freelancer-pending-edit-content');
+
+                if (freelancerData.pending_edit_field && !freelancerData.edit_approved) {
+                    pendingEditSection.style.display = 'block';
+                    pendingEditContent.innerHTML = `
+                        <div class="pending-edit-item">
+                            <span class="pending-edit-label">Field to Update:</span>
+                            <span class="pending-edit-value">${freelancerData.pending_edit_field}</span>
+                        </div>
+                        <div class="pending-edit-item">
+                            <span class="pending-edit-label">New Value:</span>
+                            <span class="pending-edit-value">${freelancerData.pending_edit_value}</span>
+                        </div>
+                    `;
+                } else {
+                    pendingEditSection.style.display = 'none';
+                }
+            };
+
+            const renderClientProfileInfo = (clientData) => {
+                if (!clientData) return;
+                
+                // Populating stats from clientData
+                document.getElementById('client-projects-posted').textContent = clientData.projects_posted_count || 0;
+                document.getElementById('client-active-count').textContent = clientData.active_projects_count || 0;
+                document.getElementById('client-completed-count').textContent = clientData.completed_projects_count || 0;
+                document.getElementById('client-total-spent').textContent = (clientData.total_amount_spent || 0).toFixed(2);
+
+                // Define top 5 important fields (large display)
+                const topFields = [
+                    { 
+                        label: 'Company', 
+                        value: clientData.company_name || 'Individual', 
+                        icon: 'fas fa-building' 
+                    },
+                    { 
+                        label: 'Role', 
+                        value: clientData.role, 
+                        icon: 'fas fa-user-tie' 
+                    },
+                    { 
+                        label: 'Website', 
+                        value: clientData.company_website, 
+                        icon: 'fas fa-globe',
+                        isLink: true 
+                    },
+                    { 
+                        label: 'Status', 
+                        value: clientData.is_approved ? 'Approved' : 'Pending Review', 
+                        icon: 'fas fa-check-circle' 
+                    },
+                    { 
+                        label: 'Projects Posted', 
+                        value: clientData.projects_posted_count || 0, 
+                        icon: 'fas fa-project-diagram' 
+                    }
+                ];
+
+                // Define other fields
+                const otherFields = [
+                    { label: 'Full Name', value: clientData.full_name },
+                    { label: 'WhatsApp', value: clientData.whatsapp_number }
+                ];
+
+                // Render top fields
+                const topFieldsContainer = document.getElementById('client-top-fields');
+                topFieldsContainer.innerHTML = topFields.map(field => `
+                    <div class="top-field-card">
+                        <i class="${field.icon}"></i>
+                        <div class="field-label">${field.label}</div>
+                        <div class="field-value ${!field.value || field.value === 'Not provided' ? 'empty-field' : ''} ${field.isLink ? 'portfolio-link' : ''}">
+                            ${field.isLink && field.value ? 
+                                `<a href="${field.value}" target="_blank" style="color: var(--gold-light);">Visit Website</a>` : 
+                                (field.value || 'Not provided')}
+                        </div>
+                    </div>
+                `).join('');
+
+                // Render other fields
+                const otherInfoContainer = document.getElementById('client-other-info');
+                otherInfoContainer.innerHTML = otherFields.map(field => `
+                    <div class="other-info-item">
+                        <div class="other-info-label">${field.label}</div>
+                        <div class="other-info-value ${!field.value || field.value === 'Not provided' ? 'empty-field' : ''}">
+                            ${field.value || 'Not provided'}
+                        </div>
+                    </div>
+                `).join('');
+
+                // Handle pending edit section
+                const pendingEditSection = document.getElementById('client-pending-edit');
+                const pendingEditContent = document.getElementById('client-pending-edit-content');
+
+                if (clientData.pending_edit_field && !clientData.edit_approved) {
+                    pendingEditSection.style.display = 'block';
+                    pendingEditContent.innerHTML = `
+                        <div class="pending-edit-item">
+                            <span class="pending-edit-label">Field to Update:</span>
+                            <span class="pending-edit-value">${clientData.pending_edit_field}</span>
+                        </div>
+                        <div class="pending-edit-item">
+                            <span class="pending-edit-label">New Value:</span>
+                            <span class="pending-edit-value">${clientData.pending_edit_value}</span>
+                        </div>
+                    `;
+                } else {
+                    pendingEditSection.style.display = 'none';
+                }
+            };
+
+            // This function ONLY fetches project lists now
+            const fetchProjectLists = async (userId) => {
+                if (fullDashboardContainer.style.display !== 'block') return;
+
+                const { data: projects, error } = await supabaseClient
+                    .from('projects')
+                    .select('title, status, client_id, freelancer_id')
+                    .or(`client_id.eq.${userId},freelancer_id.eq.${userId}`);
+
+                if (error) {
+                    console.error("Error fetching project lists:", error);
+                    return;
+                }
+
+                // Update projects
+                if (projects) {
+                    const fProjects = projects.filter(proj => proj.freelancer_id === userId);
+                    // This stat is the only one that needs the project list, so we keep it here.
+                    document.getElementById('freelancer-active-count').textContent = fProjects.filter(fp => fp.status === 'in_progress').length; 
+                    renderList('freelancer-projects', fProjects);
+                    renderList('client-projects', projects.filter(proj => proj.client_id === userId));
+                }
+            };
+
+            // --- initializeDashboard ---
+            const initializeDashboard = async () => {
+                const { data: { session } } = await supabaseClient.auth.getSession();
+                if (!session) { window.location.href = 'https://www.thalexa.in'; return; }
+
+                currentUser = session.user;
+                const user = currentUser;
+
+                document.getElementById('profile-pic').src = user.user_metadata.avatar_url || `https://placehold.co/100x100/0a0a0a/D4AF37?text=${user.email.charAt(0).toUpperCase()}`;
+                document.getElementById('user-name').textContent = user.user_metadata.full_name || 'User';
+                document.getElementById('user-email').textContent = user.email;
+
+                // Fetch ALL data from application tables
+                const [freelancerAppRes, clientAppRes] = await Promise.all([
+                    supabaseClient
+                        .from('freelancer_applications')
+                        .select('*') // Select ALL columns
+                        .eq('user_id', user.id)
+                        .single(),
+                    supabaseClient
+                        .from('client_applications')
+                        .select('*') // Select ALL columns
+                        .eq('user_id', user.id)
+                        .single()
+                ]);
+
+                // Define the 3 states for Freelancer
+                const freelancerApp = freelancerAppRes.data;
+                const isFreelancerApproved = freelancerApp && freelancerApp.is_approved === true;
+                const isFreelancerPending = freelancerApp && freelancerApp.is_approved === false;
+
+                // Define the 3 states for Client
+                const clientApp = clientAppRes.data;
+                const isClientApproved = clientApp && clientApp.is_approved === true;
+                const isClientPending = clientApp && clientApp.is_approved === false;
+
+                // UI STATE CONTENT
+                const freelancerButton = `
+                    <div class="onboarding-options">
+                        <a id="open-freelancer-form" class="option-card">
+                            <i class="fas fa-user-tie"></i>
+                            <h3>Complete Freelancer Profile</h3>
+                            <p>Start finding projects and offering your skills.</p>
+                        </a>
+                    </div>`;
+                
+                const clientButton = `
+                    <div class="onboarding-options">
+                        <a id="open-client-form" class="option-card">
+                            <i class="fas fa-search-dollar"></i>
+                            <h3>Complete Client Profile</h3>
+                            <p>Start posting jobs and hiring talented professionals.</p>
+                        </a>
+                    </div>`;
+
+                const pendingReviewHTML = `
+                    <div class="pending-review">
+                        <i class="fas fa-clock"></i>
+                        <h3>Application Pending Review</h3>
+                        <p>Thank you for submitting your details. Our team will review your application and you will be notified upon approval.</p>
+                    </div>`;
+
+                // UPDATED LOGIC TREE
+                // Case 1: Brand new user (no application for either role)
+                if (!freelancerApp && !clientApp) {
+                    fullDashboardContainer.style.display = 'none';
+                    initialOnboardingContainer.style.display = 'block';
+                    initialOnboardingContainer.innerHTML = `
+                        <div class="onboarding-prompt">
+                            <p>Welcome to Thalexa! Choose a path to get started.</p>
+                            <div class="onboarding-options">
+                                <a id="open-initial-freelancer-form" class="option-card">
+                                    <i class="fas fa-user-tie"></i><h3>Become a Freelancer</h3><p>Complete your profile to start finding projects.</p>
+                                </a>
+                                <a id="open-initial-client-form" class="option-card">
+                                    <i class="fas fa-search-dollar"></i><h3>Become a Client</h3><p>Provide your details to post jobs and hire talent.</p>
+                                </a>
+                            </div>
+                        </div>`;
+                    
+                    document.getElementById('open-initial-freelancer-form').addEventListener('click', () => openModal(freelancerModal));
+                    document.getElementById('open-initial-client-form').addEventListener('click', () => openModal(clientModal));
+                }
+                // Case 2: User has started at least one path
+                else {
+                    initialOnboardingContainer.style.display = 'none';
+                    fullDashboardContainer.style.display = 'block';
+
+                    // Handle Freelancer Tab content
+                    if (isFreelancerApproved) {
+                        freelancerPrompt.style.display = 'none';
+                        freelancerContent.style.display = 'block';
+                        renderFreelancerProfileInfo(freelancerApp); // Populates stats
+                    } else if (isFreelancerPending) {
+                        freelancerPrompt.innerHTML = pendingReviewHTML;
+                        freelancerPrompt.style.display = 'block';
+                        freelancerContent.style.display = 'none';
+                    } else { // No application exists
+                        freelancerPrompt.innerHTML = freelancerButton;
+                        freelancerPrompt.style.display = 'block';
+                        freelancerContent.style.display = 'none';
+                        document.getElementById('open-freelancer-form').addEventListener('click', () => openModal(freelancerModal));
+                    }
+
+                    // Handle Client Tab content
+                    if (isClientApproved) {
+                        clientPrompt.style.display = 'none';
+                        clientContent.style.display = 'block';
+                        renderClientProfileInfo(clientApp); // Populates stats
+                    } else if (isClientPending) {
+                        clientPrompt.innerHTML = pendingReviewHTML;
+                        clientPrompt.style.display = 'block';
+                        clientContent.style.display = 'none';
+                    } else { // No application exists
+                        clientPrompt.innerHTML = clientButton;
+                        clientPrompt.style.display = 'block';
+                        clientContent.style.display = 'none';
+                        document.getElementById('open-client-form').addEventListener('click', () => openModal(clientModal));
+                    }
+
+                    // Fetch project lists if at least one profile is approved
+                    if (isFreelancerApproved || isClientApproved) {
+                         fetchProjectLists(user.id);
+                    }
+                }
+            };
+
+            // --- Logout ---
+            document.getElementById('logout-button').addEventListener('click', async () => {
+                await supabaseClient.auth.signOut();
+                window.location.href = 'https://www.thalexa.in';
+            });
+
+            initializeDashboard();
+        });
+    </script>
+</body>
+</html>

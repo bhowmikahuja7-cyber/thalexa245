@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAWKEYE | Advanced PsyOps Detection System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.4);
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --gradient-primary: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            --gradient-danger: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            --shadow-glow: 0 0 20px 5px rgba(59, 130, 246, 0.3);
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--gradient-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            padding: 30px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .logo-text h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            color: var(--accent);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--secondary);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            height: fit-content;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--accent);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+            transition: var(--transition);
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .upload-area:hover::before {
+            left: 100%;
+        }
+
+        .upload-icon {
+            font-size: 3.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .file-types {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: none;
+        }
+
+        /* Text Input */
+        .text-input {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 18px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin-bottom: 25px;
+            resize: vertical;
+            min-height: 140px;
+            transition: var(--transition);
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .input-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Preview */
+        .preview-container {
+            margin-bottom: 25px;
+            text-align: center;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+
+        /* Results */
+        .result-container {
+            text-align: center;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, transparent 100%);
+            z-index: -1;
+        }
+
+        .result-psyops {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(15, 23, 42, 0.8) 100%);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .result-neutral {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(15, 23, 42, 0.8) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .result-label {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .result-confidence {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .confidence-bar {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 25px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .confidence-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .confidence-psyops {
+            background: var(--gradient-danger);
+        }
+
+        .confidence-neutral {
+            background: var(--gradient-success);
+        }
+
+        .result-explanation {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .output-placeholder {
+            text-align: center;
+            padding: 60px 30px;
+            border-radius: var(--border-radius);
+            background: rgba(15, 23, 42, 0.3);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .placeholder-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(59, 130, 246, 0.2);
+            border-radius: 50%;
+            border-top: 4px solid var(--accent);
+            margin: 0 auto 20px;
+            animation: spin 1.2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* History */
+        .history-section {
+            margin-bottom: 60px;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .history-card {
+            background: var(--secondary);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+        }
+
+        .history-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .history-thumbnail {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .history-text {
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            color: var(--text-secondary);
+        }
+
+        .history-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .history-result {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .history-psyops {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .history-neutral {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .history-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .footer-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: var(--text-primary);
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-4 {
+            margin-top: 25px;
+        }
+
+        .mb-4 {
+            margin-bottom: 25px;
+        }
+
+        .glow {
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .input-actions {
+                flex-direction: column;
+            }
+            
+            .history-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>HAWKEYE</h1>
+                        <p>PsyOps Detection System</p>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="nav-link active">Analyzer</a>
+                    <a href="#" class="nav-link">History</a>
+                    <a href="#" class="nav-link">Documentation</a>
+                    <a href="#" class="nav-link">About</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>Advanced AI Detection Algorithm</span>
+            </div>
+            <h2>Detect Psychological Operations in Multimedia Content</h2>
+            <p>HAWKEYE uses advanced multimodal AI to analyze images and text for signs of psychological operations, propaganda, and disinformation campaigns.</p>
+        </section>
+
+        <div class="main-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3 class="card-title">Input Content</h3>
+                </div>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-file-image"></i>
+                    </div>
+                    <p class="upload-text">Drag & drop an image or click to browse</p>
+                    <p class="file-types">Supports: JPG, PNG, GIF, WEBP</p>
+                    <input type="file" id="imageInput" accept="image/*" class="hidden">
+                </div>
+                
+                <div class="preview-container">
+                    <img id="imagePreview" class="image-preview" alt="Image preview">
+                </div>
+                
+                <textarea class="text-input" id="textInput" placeholder="Enter text associated with the image..."></textarea>
+                
+                <div class="input-actions">
+                    <button class="btn" id="analyzeBtn">
+                        <i class="fas fa-search"></i> Analyze Content
+                    </button>
+                    <button class="btn btn-secondary" id="clearBtn">
+                        <i class="fas fa-trash-alt"></i> Clear
+                    </button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3 class="card-title">Analysis Results</h3>
+                </div>
+                
+                <div class="loading" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <p>Analyzing content with HAWKEYE AI...</p>
+                </div>
+                
+                <div class="result-container" id="resultContainer">
+                    <div class="result-label" id="resultLabel">
+                        <i class="fas fa-shield-alt"></i> PsyOps Detected
+                    </div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill confidence-psyops" id="confidenceBar"></div>
+                    </div>
+                    <div class="result-confidence" id="resultConfidence">87.3% confidence</div>
+                    <p class="result-explanation" id="resultExplanation">
+                        This content exhibits characteristics commonly associated with psychological operations, including emotional manipulation, biased framing, and persuasive messaging techniques.
+                    </p>
+                </div>
+                
+                <div class="output-placeholder" id="outputPlaceholder">
+                    <div class="placeholder-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Content Analysis Results</h3>
+                    <p>Upload an image and enter text to analyze with HAWKEYE AI</p>
+                </div>
+            </div>
+        </div>
+        
+        <section class="history-section">
+            <div class="history-header">
+                <h3 class="section-title">
+                    <i class="fas fa-history"></i> Analysis History
+                </h3>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-sliders-h"></i> Filter
+                </button>
+            </div>
+            <div class="history-grid" id="historyList">
+                <!-- History items will be added here dynamically -->
+                <div class="history-card">
+                    <img src="https://images.unsplash.com/photo-1586227740560-8cf2732c1531?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" class="history-thumbnail" alt="Thumbnail">
+                    <div class="history-text">Government announces new policy to improve healthcare access for all citizens regardless of income or background.</div>
+                    <div class="history-footer">
+                        <span class="history-result history-neutral">Neutral</span>
+                        <span class="history-date">2 hours ago</span>
+                    </div>
+                </div>
+                <div class="history-card">
+                    <img src="https://images.unsplash.com/photo-1611926653458-09294b3142a7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" class="history-thumbnail" alt="Thumbnail">
+                    <div class="history-text">Opposition leader caught in scandal that threatens to undermine national security and stability.</div>
+                    <div class="history-footer">
+                        <span class="history-result history-psyops">PsyOps</span>
+                        <span class="history-date">1 day ago</span>
+                    </div>
+                </div>
+                <div class="history-card">
+                    <img src="https://images.unsplash.com/photo-1551135049-8a33b42738b4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" class="history-thumbnail" alt="Thumbnail">
+                    <div class="history-text">New study shows significant improvements in environmental policies over the last decade.</div>
+                    <div class="history-footer">
+                        <span class="history-result history-neutral">Neutral</span>
+                        <span class="history-date">3 days ago</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+                <a href="#" class="footer-link">Documentation</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+            <p>HAWKEYE PsyOps Sentinel | Advanced AI Detection System</p>
+            <p>© 2025 Science Project | All rights reserved</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadArea = document.getElementById('uploadArea');
+            const imageInput = document.getElementById('imageInput');
+            const imagePreview = document.getElementById('imagePreview');
+            const textInput = document.getElementById('textInput');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const resultContainer = document.getElementById('resultContainer');
+            const outputPlaceholder = document.getElementById('outputPlaceholder');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const resultLabel = document.getElementById('resultLabel');
+            const confidenceBar = document.getElementById('confidenceBar');
+            const resultConfidence = document.getElementById('resultConfidence');
+            const resultExplanation = document.getElementById('resultExplanation');
+            const historyList = document.getElementById('historyList');
+            
+            // Upload area click handler
+            uploadArea.addEventListener('click', function() {
+                imageInput.click();
+            });
+            
+            // Drag and drop functionality
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.style.borderColor = 'var(--accent)';
+                uploadArea.style.background = 'rgba(59, 130, 246, 0.1)';
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                uploadArea.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                uploadArea.style.background = 'transparent';
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                uploadArea.style.background = 'transparent';
+                
+                if (e.dataTransfer.files.length) {
+                    imageInput.files = e.dataTransfer.files;
+                    handleImageSelection();
+                }
+            });
+            
+            // Image input change handler
+            imageInput.addEventListener('change', handleImageSelection);
+            
+            function handleImageSelection() {
+                if (imageInput.files && imageInput.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        imagePreview.src = e.target.result;
+                        imagePreview.style.display = 'block';
+                    }
+                    
+                    reader.readAsDataURL(imageInput.files[0]);
+                }
+            }
+            
+            // Analyze button click handler
+            analyzeBtn.addEventListener('click', function() {
+                if (!imageInput.files.length || !textInput.value.trim()) {
+                    alert('Please upload an image and enter text to analyze.');
+                    return;
+                }
+                
+                // Show loading indicator
+                loadingIndicator.style.display = 'block';
+                outputPlaceholder.style.display = 'none';
+                resultContainer.style.display = 'none';
+                
+                // Simulate API call to your Python backend
+                setTimeout(function() {
+                    // Hide loading indicator
+                    loadingIndicator.style.display = 'none';
+                    
+                    // Show results
+                    outputPlaceholder.style.display = 'none';
+                    resultContainer.style.display = 'block';
+                    
+                    // Generate random result for demo (replace with actual model prediction)
+                    const isPsyOps = Math.random() > 0.5;
+                    const confidence = (Math.random() * 30 + 70).toFixed(1); // 70-100%
+                    
+                    if (isPsyOps) {
+                        resultContainer.className = 'result-container result-psyops';
+                        resultLabel.innerHTML = '<i class="fas fa-exclamation-triangle"></i> PsyOps Detected';
+                        confidenceBar.className = 'confidence-fill confidence-psyops';
+                        resultConfidence.textContent = `${confidence}% confidence`;
+                        resultExplanation.textContent = 'This content exhibits characteristics commonly associated with psychological operations, including emotional manipulation, biased framing, and persuasive messaging techniques.';
+                    } else {
+                        resultContainer.className = 'result-container result-neutral';
+                        resultLabel.innerHTML = '<i class="fas fa-check-circle"></i> Neutral Content';
+                        confidenceBar.className = 'confidence-fill confidence-neutral';
+                        resultConfidence.textContent = `${confidence}% confidence`;
+                        resultExplanation.textContent = 'This content appears to be neutral and does not exhibit significant signs of psychological operations or manipulative intent.';
+                    }
+                    
+                    // Animate confidence bar
+                    confidenceBar.style.width = '0%';
+                    setTimeout(function() {
+                        confidenceBar.style.width = `${confidence}%`;
+                    }, 100);
+                    
+                    // Add to history
+                    addToHistory(isPsyOps, confidence);
+                    
+                }, 2500); // Simulate processing time
+            });
+            
+            // Clear button click handler
+            clearBtn.addEventListener('click', function() {
+                imageInput.value = '';
+                textInput.value = '';
+                imagePreview.style.display = 'none';
+                outputPlaceholder.style.display = 'block';
+                resultContainer.style.display = 'none';
+            });
+            
+            // Add item to history
+            function addToHistory(isPsyOps, confidence) {
+                const historyCard = document.createElement('div');
+                historyCard.className = 'history-card';
+                
+                // Create thumbnail from uploaded image
+                const thumbnail = document.createElement('img');
+                thumbnail.className = 'history-thumbnail';
+                thumbnail.src = imagePreview.src;
+                
+                const historyText = document.createElement('div');
+                historyText.className = 'history-text';
+                historyText.textContent = textInput.value.substring(0, 100) + (textInput.value.length > 100 ? '...' : '');
+                
+                const historyFooter = document.createElement('div');
+                historyFooter.className = 'history-footer';
+                
+                const historyResult = document.createElement('span');
+                historyResult.className = isPsyOps ? 'history-result history-psyops' : 'history-result history-neutral';
+                historyResult.textContent = isPsyOps ? 'PsyOps' : 'Neutral';
+                
+                const historyDate = document.createElement('span');
+                historyDate.className = 'history-date';
+                historyDate.textContent = 'Just now';
+                
+                historyFooter.appendChild(historyResult);
+                historyFooter.appendChild(historyDate);
+                
+                historyCard.appendChild(thumbnail);
+                historyCard.appendChild(historyText);
+                historyCard.appendChild(historyFooter);
+                
+                // Add to top of history
+                historyList.insertBefore(historyCard, historyList.firstChild);
+            }
+        });
+    </script>
+</body>
+</html>

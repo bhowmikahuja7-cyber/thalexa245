@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thalexa – Freelance Marketplace | 0% Commission</title>
+  <meta name="description"
+    content="Thalexa - 0% commission for Freelancers. No service charges for clients, guaranteed security amount for freelancers, and post-project support for clients.">
+  <link rel="icon" href="https://i.ibb.co/KppHHbwP/thalexa-logo-final-removebg-preview.png" type="image/png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  :root {
+    --primary-bg: #0a0a0a;
+    --secondary-bg: #1a1a1a;
+    --card-bg: #ffffff;
+    --text: #222222;
+    --text-light: #666666;
+    --gold: #D4AF37;
+    --gold-light: #F1E5AC;
+    --gold-dark: #B8860B;
+    --accent: #D4AF37;
+    --accent-hover: #B8860B;
+    --hire-btn: #D4AF37;
+    --hire-btn-hover: #B8860B;
+    --gradient-primary: linear-gradient(135deg, #0a0a0a 0%, #2a2a2a 100%);
+    --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+    --section-bg: #0f0f0f;
+  }
+
+  body {
+    background-color: var(--primary-bg);
+    color: white;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  /* Header Styles - UPDATED for Fiverr-like structure */
+  header {
+    background-color: var(--primary-bg);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    min-height: 60px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: -0.5px;
+  }
+
+  .tagline {
+    font-size: 14px;
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    align-items: center;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: all 0.3s;
+    padding: 8px 0;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  nav a:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--gold);
+    transition: width 0.3s;
+  }
+
+  nav a:hover {
+    color: var(--gold);
+  }
+
+  nav a:hover:after {
+    width: 100%;
+  }
+  
+  /* --- START OF HEADER FIXES --- */
+
+  /* 1. Ensure the LI containers for the button/icon are vertically aligned and sized */
+  #join-now-btn,
+  #user-profile-icon {
+    display: flex; 
+    align-items: center;
+  }
+
+  /* 2. Style for the profile picture to align it correctly with the button space */
+  #user-profile-icon a {
+    padding: 0; 
+  }
+  
+  #profile-pic {
+    display: block;
+  }
+  
+  /* --- END OF HEADER FIXES --- */
+
+  .btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .btn-outline {
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+  }
+
+  .btn-outline:hover {
+    background: var(--gold);
+    color: var(--primary-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+  }
+
+  .btn-primary {
+    background: var(--gradient-gold);
+    color: var(--primary-bg);
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #B8860B 0%, #D4AF37 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+  }
+
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(to right, rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.85)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1415&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .hero p {
+    font-size: 20px;
+    max-width: 700px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+    opacity: 0.95;
+    color: var(--gold-light);
+  }
+
+  .search-bar {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--gold-light);
+  }
+
+  .search-bar input {
+    flex: 1;
+    padding: 18px 20px;
+    border: none;
+    font-size: 16px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--text);
+  }
+
+  .search-bar button {
+    padding: 0 30px;
+    background: var(--gold);
+    color: var(--primary-bg);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+  }
+
+  .search-bar button:hover {
+    background: var(--gold-dark);
+  }
+
+  /* Categories Section */
+  .section-title {
+    text-align: center;
+    margin: 60px 0 40px;
+    font-size: 36px;
+    color: white;
+    font-weight: 700;
+    position: relative;
+  }
+
+  .section-title:after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--gold);
+    margin: 15px auto 0;
+    border-radius: 2px;
+  }
+
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 60px;
+  }
+
+  .category-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s;
+    cursor: pointer;
+    border: 1px solid var(--gold-light);
+  }
+
+  .category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(212, 175, 55, 0.2);
+    border-color: var(--gold);
+  }
+
+  .category-img {
+    height: 160px;
+    background: linear-gradient(135deg, #2a2a2a, #0a0a0a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 42px;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .category-content {
+    padding: 20px;
+  }
+
+  .category-content h3 {
+    margin-bottom: 12px;
+    color: var(--text);
+    font-size: 18px;
+  }
+
+  .category-content p {
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Services Section */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+  }
+
+  .service-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s;
+    border: 1px solid var(--gold-light);
+  }
+
+  .service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(212, 175, 55, 0.2);
+    border-color: var(--gold);
+  }
+
+  .service-img {
+    height: 200px;
+    background: linear-gradient(135deg, #2a2a2a, #0a0a0a);
+    position: relative;
+    border-bottom: 2px solid var(--gold);
+    overflow: hidden;
+  }
+
+  .service-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .service-price {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: var(--gradient-gold);
+    color: var(--primary-bg);
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    z-index: 2;
+  }
+
+  .service-content {
+    padding: 20px;
+  }
+
+  .service-content h3 {
+    margin-bottom: 15px;
+    color: var(--text);
+    font-size: 20px;
+  }
+
+  .seller {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+  }
+
+  .seller-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2a2a2a, #0a0a0a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 15px;
+    border: 1px solid var(--gold-light);
+  }
+
+  .rating {
+    color: var(--gold);
+    margin: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .rating span {
+    color: var(--text-light);
+    font-weight: 500;
+    margin-left: 5px;
+  }
+  
+  /* Hire Now Button */
+  .hire-now-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 0;
+    background: var(--gold);
+    color: var(--primary-bg);
+    text-align: center;
+    font-weight: 700;
+    border-radius: 6px;
+    margin-top: 15px;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .hire-now-btn:hover {
+    background: var(--gold-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+  }
+  
+  /* Thalexa Pro Section Styles - UPDATED */
+  .fiverr-pro {
+    background: var(--primary-bg);
+    padding: 80px 0;
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+  }
+  
+  .fiverr-pro-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  
+  .fiverr-pro .section-title {
+    color: var(--gold);
+    font-size: 36px;
+    text-transform: lowercase;
+    margin-bottom: 15px;
+  }
+  
+  .fiverr-pro .section-title:after {
+    background: var(--gold);
+  }
+  
+  .fiverr-pro-subtitle {
+    font-size: 20px;
+    color: var(--gold-light);
+    margin-top: 15px;
+  }
+  
+  .fiverr-pro-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+  }
+  
+  /* UPDATED: 'feature' class now matches 'benefit' and 'step' */
+  .feature {
+    background: var(--secondary-bg);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.1);
+    transition: all 0.3s;
+    border: 1px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ADDED: New hover effect rules */
+  .feature:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  /* UPDATED: Hover state to match 'benefit' */
+  .feature:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(212, 175, 55, 0.2);
+    border-color: var(--gold-light);
+  }
+
+  /* ADDED: New hover effect rules */
+  .feature:hover:before {
+    transform: scaleX(1);
+  }
+  
+  .feature-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--primary-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    font-size: 32px;
+    color: var(--gold);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.1);
+    border: 2px solid var(--gold);
+    transition: all 0.3s;
+  }
+
+  /* ADDED: New hover effect for icon */
+  .feature:hover .feature-icon {
+    background: var(--gradient-gold);
+    color: var(--primary-bg);
+    transform: scale(1.1);
+  }
+  
+  .feature h3 {
+    margin-bottom: 15px;
+    color: var(--gold-light);
+    font-size: 20px;
+  }
+  
+  .feature p {
+    color: white;
+    line-height: 1.6;
+  }
+  
+  .fiverr-pro-cta {
+    text-align: center;
+    margin: 40px 0 60px;
+  }
+  
+  .fiverr-pro-cta .btn-primary {
+    background: var(--gradient-gold);
+    color: var(--primary-bg);
+    padding: 15px 40px;
+    font-size: 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  
+  .fiverr-pro-cta .btn-primary:hover {
+    background: linear-gradient(135deg, #B8860B 0%, #D4AF37 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+  }
+  
+  .project-status {
+    background: var(--secondary-bg);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--gold);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .project-status h3 {
+    margin-bottom: 10px;
+    color: var(--gold-light);
+    font-size: 20px;
+  }
+  
+  .project-status p {
+    color: white;
+    margin-bottom: 20px;
+  }
+  
+  .progress-bar {
+    height: 10px;
+    background: var(--primary-bg);
+    border-radius: 5px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid var(--gold-light);
+  }
+  
+  .progress-fill {
+    height: 100%;
+    width: 80%;
+    background: var(--gradient-gold);
+    border-radius: 5px;
+  }
+  
+  .months {
+    display: flex;
+    justify-content: space-between;
+    color: var(--gold-light);
+    font-size: 14px;
+  }
+  
+  @media (max-width: 768px) {
+    .fiverr-pro-features {
+      grid-template-columns: 1fr;
+    }
+    
+    .months {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+  }
+  
+  /* === IMPROVED: How it Works Section === */
+  .how-it-works {
+    padding: 100px 0;
+    background-color: var(--primary-bg);
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .how-it-works:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .how-it-works .section-title {
+    color: white;
+    font-size: 42px;
+    margin-bottom: 20px;
+  }
+
+  .how-it-works .section-title:after {
+    width: 80px;
+    height: 4px;
+    background: var(--gradient-gold);
+  }
+
+  /* Introduction Section */
+  .intro-section {
+    background: var(--secondary-bg);
+    border-radius: 20px;
+    padding: 50px;
+    margin-bottom: 70px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .intro-section:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-gold);
+  }
+
+  .intro-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .intro-icon {
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    background: var(--gradient-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: var(--primary-bg);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+  }
+
+  .intro-text h3 {
+    font-size: 28px;
+    color: var(--gold);
+    margin-bottom: 15px;
+    font-weight: 700;
+  }
+
+  .intro-text p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--gold-light);
+  }
+
+  /* Why Thalexa Section */
+  .why-thalexa-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  
+  .why-thalexa .section-title {
+    color: var(--gold);
+    font-size: 36px;
+    margin-bottom: 15px;
+  }
+  
+  .why-thalexa .section-title:after {
+    background: var(--gold);
+  }
+  
+  .why-thalexa-subtitle {
+    font-size: 20px;
+    color: var(--gold-light);
+    margin-top: 15px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .benefits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    margin-bottom: 50px;
+  }
+  
+  .benefit {
+    background: var(--secondary-bg);
+    padding: 40px 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.1);
+    transition: all 0.4s;
+    border: 2px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .benefit:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .benefit:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(212, 175, 55, 0.25);
+    border-color: var(--gold-light);
+  }
+
+  .benefit:hover:before {
+    transform: scaleX(1);
+  }
+
+  .benefit-icon {
+    width: 90px;
+    height: 90px;
+    background: var(--primary-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    font-size: 36px;
+    color: var(--gold);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.15);
+    border: 2px solid var(--gold);
+    transition: all 0.4s;
+  }
+
+  .benefit:hover .benefit-icon {
+    background: var(--gradient-gold);
+    color: var(--primary-bg);
+    transform: scale(1.1) rotate(5deg);
+  }
+
+  .benefit h3 {
+    margin-bottom: 20px;
+    color: var(--gold-light);
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .benefit p {
+    color: white;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* How it Works Grid */
+  .how-it-works-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    margin-top: 50px;
+  }
+
+  .how-it-works-column {
+    background: var(--secondary-bg);
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .how-it-works-column:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  
+  .how-it-works-column:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+    border-color: var(--gold-light);
+  }
+
+  .how-it-works-column:hover:before {
+    transform: scaleX(1);
+  }
+
+  .how-it-works-column h3 {
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 700;
+    position: relative;
+  }
+
+  .how-it-works-column h3:after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--gradient-gold);
+    margin: 15px auto 0;
+    border-radius: 2px;
+  }
+
+  .video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 2px solid var(--gold-light);
+    margin-bottom: 35px;
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  }
+
+  .video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .how-it-works-steps {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .how-it-works-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(212, 175, 55, 0.05);
+    border-radius: 12px;
+    border-left: 4px solid var(--gold);
+    transition: all 0.3s;
+  }
+
+  .how-it-works-steps li:hover {
+    background: rgba(212, 175, 55, 0.1);
+    transform: translateX(5px);
+  }
+  
+  .how-it-works-steps li:last-child {
+    margin-bottom: 0;
+  }
+  
+  .how-it-works-icon {
+    font-size: 26px;
+    color: var(--gold);
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-bg);
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    transition: all 0.3s;
+  }
+
+  .how-it-works-steps li:hover .how-it-works-icon {
+    background: var(--gradient-gold);
+    color: var(--primary-bg);
+    transform: scale(1.1);
+  }
+  
+  .how-it-works-text h4 {
+    color: var(--gold-light);
+    font-size: 20px;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  
+  .how-it-works-text p {
+    color: white;
+    font-size: 16px;
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+
+  @media (max-width: 992px) {
+    .how-it-works-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .intro-content {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .intro-icon {
+      margin-bottom: 20px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .intro-section {
+      padding: 30px;
+    }
+    
+    .how-it-works-column {
+      padding: 30px;
+    }
+    
+    .how-it-works-steps li {
+      padding: 15px;
+    }
+    
+    .benefits {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  /* === END: Improved How it Works Section === */
+
+  /* Footer */
+  footer {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 70px 0 25px;
+    border-top: 2px solid var(--gold);
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .footer-column h3 {
+    margin-bottom: 25px;
+    font-size: 20px;
+    color: var(--gold);
+    position: relative;
+    padding-bottom: 10px;
+  }
+
+  .footer-column h3:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  .footer-column ul {
+    list-style: none;
+  }
+
+  .footer-column ul li {
+    margin-bottom: 12px;
+  }
+
+  .footer-column a {
+    color: var(--gold-light);
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 15px;
+  }
+
+  .footer-column a:hover {
+    color: var(--gold);
+    padding-left: 5px;
+  }
+
+  .social-icons {
+    display: flex;
+    gap: 18px;
+    margin-top: 20px;
+  }
+
+  .social-icons a {
+    color: var(--gold);
+    font-size: 18px;
+    background: rgba(212, 175, 55, 0.1);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    border: 1px solid var(--gold-light);
+  }
+
+  .social-icons a:hover {
+    background: var(--gold);
+    color: var(--primary-bg);
+    transform: translateY(-3px);
+  }
+
+  .copyright {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    color: var(--gold-light);
+    font-size: 15px;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 992px) {
+    .hero h1 {
+      font-size: 40px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    /* UPDATED: Mobile header layout */
+    header .container {
+      flex-direction: column;
+      gap: 20px;
+      padding: 20px 15px;
+      min-height: auto; 
+    }
+
+    nav {
+      width: 100%;
+    }
+
+    nav ul {
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero {
+      padding: 80px 0;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      padding: 0 15px;
+    }
+
+    .section-title {
+      font-size: 28px;
+    }
+    
+    .footer-content {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .search-bar {
+      flex-direction: column;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .search-bar input {
+      border-radius: 0;
+    }
+    
+    .search-bar button {
+      padding: 15px;
+    }
+    
+    .categories,
+    .services {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* FAQ Section Styles */
+  .faq-section {
+    background-color: var(--primary-bg);
+    padding: 80px 0;
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+  }
+  
+  .faq-section h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 36px;
+    color: white;
+    font-weight: 700;
+    position: relative;
+  }
+  
+  .faq-section h2:after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--gold);
+    margin: 15px auto 0;
+    border-radius: 2px;
+  }
+  
+  .faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .faq-item {
+    background: var(--secondary-bg);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--gold-light);
+    transition: all 0.3s ease;
+  }
+  
+  .faq-item:hover {
+    border-color: var(--gold);
+    box-shadow: 0 6px 15px rgba(212, 175, 55, 0.2);
+  }
+  
+  .faq-question {
+    padding: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gold-light);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+  }
+  
+  .faq-question:hover {
+    color: var(--gold);
+  }
+  
+  .faq-icon {
+    font-size: 14px;
+    transition: transform 0.3s ease;
+  }
+  
+  .faq-answer {
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    color: white;
+    line-height: 1.6;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    background: rgba(212, 175, 55, 0.05);
+  }
+  
+  .faq-item.active .faq-answer {
+    max-height: 500px;
+    padding: 20px;
+  }
+  
+  .faq-item.active .faq-icon {
+    transform: rotate(180deg);
+  }
+  
+  @media (max-width: 768px) {
+    .faq-section {
+      padding: 60px 0;
+    }
+    
+    .faq-section h2 {
+      font-size: 28px;
+    }
+    
+    .faq-question {
+      font-size: 16px;
+      padding: 15px;
+    }
+    
+    .faq-answer {
+      font-size: 14px;
+    }
+    
+    .faq-item.active .faq-answer {
+      padding: 15px;
+    }
+  }
+
+  /* Modal styles */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .modal-content {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+  }
+
+  .modal-overlay.visible {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .modal-overlay.visible .modal-content {
+    transform: scale(1);
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    color: #aaa;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* Google button style from your login page */
+  .google-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    background-color: #fff;
+    color: #444;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    margin-top: 20px;
+  }
+  
+  .google-btn:hover {
+    background-color: #f7f7f7;
+  }
+  
+  .google-btn svg {
+    margin-right: 12px;
+  }
+</style>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <div class="logo">
+      <div class="logo-text">Thalexa</div>
+      <div class="tagline">They take. We don't.</div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#how">More</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="https://www.thalexa.in/search.html">Explore</a></li>
+        <li><a href="#pro">Thalexa Pro</a></li>
+        <li><a href="#faq">FAQs</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://www.thalexa.in/learn.html">Learn a Skill</a></li>
+        
+              
+        <li id="join-now-btn" style="display: flex;">         <a href="https://www.thalexa.in/login.html" class="btn btn-primary">Sign/Log in</a>
+        </li>
+        <li id="user-profile-icon" style="display: none;">         <a href="/dashboard.html">
+            <img id="profile-pic" src="" alt="User Profile"
+              style="width: 42px; height: 42px; border-radius: 50%; cursor: pointer; border: 2px solid #D4AF37;">
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+  <section class="hero">
+    <div class="container">
+      <h1>Find the perfect freelance services for your business at <strong>0% commission</strong></h1>
+      <p>Connect with skilled freelancers worldwide. Get your projects done with Thalexa's seamless experience.</p>
+      <div class="search-bar">
+        <input type="text" placeholder="Search for more categories">
+        <button type="button">Search</button>     </div>
+    </div>
+  </section>
+  
+  <section class="how-it-works" id="how">
+    <div class="container">
+      <div class="intro-section">
+        <div class="intro-content">
+          <div class="intro-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="intro-text">
+            <h3>What a Freelance Marketplace means?</h3>
+            <p>Imagine you're great at designing, editing, or creating something valuable — and someone out there needs exactly that skill. They're ready to pay for your work, but finding the right people, building trust, and ensuring secure payments can be difficult. That's where Thalexa comes in — a platform that helps you connect with real clients, showcase your skills, and get paid safely with 0% commission, making freelancing simple, transparent, and fair for everyone.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="why-thalexa-header">
+        <h2 class="section-title">Why Thalexa?</h2>
+        <p class="why-thalexa-subtitle">We're revolutionizing the freelance marketplace with client and freelancer-focused solutions</p>
+      </div>
+      
+      <div class="benefits">
+        <div class="benefit">
+          <div class="benefit-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Secure Escrow</h3>
+          <p>All projects are protected by our escrow system, guaranteeing payment for freelancers and results for clients.</p>
+        </div>
+        
+        <div class="benefit">
+          <div class="benefit-icon">
+            <i class="fas fa-percentage"></i>
+          </div>
+          <h3>0% Commission</h3>
+          <p>Freelancing is free. Join, get projects, and keep 100% of your earnings. We take zero commission.</p>
+        </div>
+        
+        <div class="benefit">
+          <div class="benefit-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+          <h3>After Project Support</h3>
+          <p>Our Pro plans offer clients 2 months of post-project support, ensuring any issues are resolved quickly.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">How Thalexa Works</h2>
+
+        <div class="how-it-works-grid">
+          <div class="how-it-works-column">
+            <h3>For Freelancers</h3>
+
+            <div class="video-container">
+                <iframe 
+                    src="https://youtube.com/embed/QKJ9OScvxlI" 
+                    title="How Thalexa Works for Freelancers" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <ul class="how-it-works-steps">
+                <li>
+                    <div class="how-it-works-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="how-it-works-text">
+                        <h4>Find Projects</h4>
+                        <p>Browse open projects, find one that matches your skills, and read the requirements.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="how-it-works-icon">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <div class="how-it-works-text">
+                        <h4>Place Bid & Secure</h4>
+                        <p>Place a competitive bid and submit a 20% security amount once chosen to start the project.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="how-it-works-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="how-it-works-text">
+                        <h4>Deliver Great Work</h4>
+                        <p>Complete the project as per the client's needs and submit it for their review.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="how-it-works-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="how-it-works-text">
+                        <h4>Get Paid & Rated</h4>
+                        <p>Receive your full payment (100% commission-free) and build your reputation with good ratings.</p>
+                    </div>
+                </li>
+            </ul>
+          </div>
+
+          <div class="how-it-works-column">
+            <h3>For Clients</h3>
+            
+            <div class="video-container">
+                <iframe 
+                    src="https://www.youtube.com/embed/O4bFu23D5E4" 
+                    title="How Thalexa Works for Clients" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <ul class="how-it-works-steps">
+                <li>
+                    <div class="how-it-works-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="how-it-works-text">
+                        <h4>Post a Project</h4>
+                        <p>Post your project from the dashboard and wait for freelancers to place their bids.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="how-it-works-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="how-it-works-text">
+                        <h4>Accept & Pay</h4>
+                        <p>Review bids, select your freelancer, and get started. You'll make a secure payment of up to 20% to begin.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="how-it-works-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="how-it-works-text">
+                        <h4>Get Work Done</h4>
+                        <p>Receive your completed project via email or any preferred platform and approve it.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="how-it-works-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="how-it-works-text">
+                        <h4>Review & Rate</h4>
+                        <p>Rate your freelancer and share feedback to help improve the community.</p>
+                    </div>
+                </li>
+            </ul>
+          </div>
+        </div> 
+    </div> 
+  </section>
+  
+  <!-- Rest of the code remains exactly the same -->
+  <section class="container" id="categories">
+    <h2 class="section-title">Browse Categories</h2>
+    <div class="categories">
+      <div class="category-card">
+        <div class="category-img">
+          <i class="fas fa-pencil-alt"></i>
+        </div>
+        <div class="category-content">
+          <h3>Graphics & Design</h3>
+          <p>Logos, illustrations, banners</p>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-img">
+          <i class="fas fa-code"></i>
+        </div>
+        <div class="category-content">
+          <h3>Programming & Tech</h3>
+          <p>Websites, apps, support</p>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-img">
+          <i class="fas fa-bullhorn"></i>
+        </div>
+        <div class="category-content">
+          <h3>Digital Marketing</h3>
+          <p>SEO, social media, content</p>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-img">
+          <i class="fas fa-pen-fancy"></i>
+        </div>
+        <div class="category-content">
+          <h3>Writing & Translation</h3>
+          <p>Content, copywriting, translation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="container" id="explore">
+    <h2 class="section-title">Popular Freelancers</h2>
+    <div class="services">
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://i.ibb.co/XZWCPgXd/BHOWMIK101.png" alt="Professional Freelancer">
+          <div class="service-price">₹599</div>
+        </div>
+        <div class="service-content">
+          <h3>Front-End web Developer</h3>
+          <div class="seller">
+            <div class="seller-avatar">BA</div>
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+            <span>4.7 (30)</span>
+          </div>
+          <a href="https://tally.so/r/mJj1QJ" class="hire-now-btn">Hire Now for Project</a>
+        </div>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://i.ibb.co/60cLTGck/DAKSH101.png" alt="Professional Freelancer">
+          <div class="service-price">basic</div>
+        </div>
+        <div class="service-content">
+          <h3>Digital Marketer</h3>
+          <div class="seller">
+            <div class="seller-avatar">DA</div>
+            <div>Expert in SEO, Google and Meta ads.</div>
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <span>5.0 (0)</span>
+          </div>
+          <a href="https://tally.so/r/mJj1QJ" class="hire-now-btn">Hire Now for Project</a>
+        </div>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://i.ibb.co/DPsLSRBw/AARUSH101.png" alt="Professional Freelancer">
+          <div class="service-price">basic</div>
+        </div>
+        <div class="service-content">
+          <h3>Python and Video Editing</h3>
+          <div class="seller">
+            <div class="seller-avatar">AJ</div>
+            <div>Voice Specialist</div>
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <span>5.0 (0)</span>
+          </div>
+          <a href="https://tally.so/r/mJj1QJ" class="hire-now-btn">Hire Now for Project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="fiverr-pro" id="pro">
+    <div class="container">
+      <div class="fiverr-pro-header">
+        <h2 class="section-title">Thalexa Pro.</h2>
+        <p class="fiverr-pro-subtitle">The premium solution for Clients and Freelancers</p>
+      </div>
+      
+      <div class="fiverr-pro-features">
+        <div class="feature">
+          <div class="feature-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h3>Get Thalexa Verified</h3>
+          <p>Earn a verification badge on your profile to build trust and show clients you are a top-tier, vetted professional.</p>
+        </div>
+        
+        <div class="feature">
+          <div class="feature-icon">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <h3>Dedicated & Priority Support</h3>
+          <p>Receive priority support from the Thalexa team, with dedicated account managers for featured clients.</p>
+        </div>
+        
+        <div class="feature">
+          <div class="feature-icon">
+            <i class="fas fa-star"></i>
+          </div>
+          <h3>Premium Visibility</h3>
+          <p>Get featured on the homepage, appear at the top of categories, and get early access to high-budget projects.</p>
+        </div>
+        
+        <div class="feature">
+          <div class="feature-icon">
+            <i class="fas fa-tools"></i>
+          </div>
+          <h3>After-Project Support</h3>
+          <p>Featured clients receive 2 months of post-project support, ensuring your project is a long-term success.</p>
+        </div>
+      </div>
+      
+      <div class="fiverr-pro-cta">
+        <a href="https://www.thalexa.in/pro.html" class="btn btn-primary">Take a Free Trial</a>
+      </div>
+      
+      <div class="project-status">
+        <h3>Project Status</h3>
+        <p>2025| 4 steps out of 5</p>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="months">
+          <span>Jan</span>
+          <span>Feb</span>
+          <span>Mar</span>
+          <span>Apr</span>
+          <span>May</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <h2><strong>Got some questions?</strong></h2>
+      <div class="faq-container">
+                
+        <div class="faq-item">
+          <div class="faq-question">
+            What is Thalexa?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Thalexa is a 0% commission freelance marketplace connecting college students and professionals with clients like startup founders, SME owners, and MSMEs. We offer secure escrow payments and a free platform to start, with optional plans for more visibility.
+          </div>
+        </div>
+        
+                
+        <div class="faq-item">
+          <div class="faq-question">
+            Is Thalexa free to use as a Freelancer or Client?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Yes, Thalexa is completely free to join as a freelancer or client. We charge 0% commission on all projects, no matter how many you complete. Our optional plans offer extra visibility, after-project support, and early access to high-end projects. See more at thalexa.in/pro.html.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            What makes Thalexa different?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            0% commission. Freelancing is free—you can join and get your first project without paying. We offer secure payments, post-project support, and optional plans (from ₹99) for more visibility and priority access to high-budget projects.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            Is my money secure?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Yes, completely. We use a secure escrow system for all projects. Before starting, both the client and the freelancer deposit a small percentage of the project value into escrow. This protects both parties: freelancers are guaranteed payment for completed work, and clients are guaranteed to receive the services they ordered.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            Who should join Thalexa?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Thalexa is the ideal platform for college students and professionals looking to freelance. We connect them with clients, including startup founders, SME owners, and MSME owners, who need their skills.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            How is my project and payment secured as a client?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Your payment is secured through an escrow account, as we stated in earlier FAQ 3, and We allow clients to sign a Non-Disclosure Agreement (NDA) to keep their project idea and details confidential. If any issue arises, the Thalexa team provides priority support to resolve disputes quickly.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            Does a client get any after-project support?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Clients with a Client Membership (₹899 for 3 months) get 2 months of after-project support from freelancers. This ensures that if anything breaks or needs updates, the client is covered without extra costs.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            I don't have any skills. Can I still freelance on Thalexa?
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Yes. Just join as a freelancer in the category you want to learn. You can engage with the community to grow your experience and build a great portfolio through sample non-paid projects. You can email us (thalexa98@gmail.com) to request free sample projects to help you get started.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <footer>
+    <div class="container" id="contact">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>Thalexa</h3>
+          <p>The freelance marketplace that puts people first. They take. We don't.</p>
+          <div class="social-icons">
+            <a href="https://whatsapp.com/channel/0029VbCAJqU6LwHq7m8Njc3I"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/thalexa.in/"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="https://www.thalexa.in/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="https://www.thalexa.in/terms-and-conditions.html">Terms and Conditions</a></li>
+            <li><a href="https://www.thalexa.in/refund-policy.html">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>For any query, email: <strong>thalexa98@gmail.com</strong></p>
+        <p>Customer Support: <strong>+91 8517801653</strong></p>
+        <p>&copy; 2025 Thalexa. All rights reserved. "They take. We don't." is a trademark of Thalexa.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // --- FAQ Toggling Functionality ---
+      const faqItems = document.querySelectorAll('.faq-item');
+      
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        
+        if (question) {
+          question.addEventListener('click', () => {
+            const isActive = item.classList.contains('active');
+            
+            // Close all items first
+            faqItems.forEach(otherItem => {
+              otherItem.classList.remove('active');
+            });
+            
+            // If the clicked item was not already active, open it
+            if (!isActive) {
+              item.classList.add('active');
+            }
+          });
+        }
+      });
+
+      // --- Search Bar Functionality ---
+      const searchInput = document.querySelector('.search-bar input');
+      const searchButton = document.querySelector('.search-bar button');
+
+      const performSearch = () => {
+        const searchValue = searchInput.value.trim();
+        if (searchValue) {
+          window.location.href = `https://www.thalexa.in/search.html?q=${encodeURIComponent(searchValue)}`;
+        } else {
+          window.location.href = 'https://www.thalexa.in/search.html';
+        }
+      };
+
+      if (searchButton) {
+        searchButton.addEventListener('click', performSearch);
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('keypress', function(e) {
+          if (e.key === 'Enter') {
+            performSearch();
+          }
+        });
+      }
+
+      // --- Service Card Redirect Functionality (for "Aarush") ---
+      const serviceCards = document.querySelectorAll('.service-card');
+      serviceCards.forEach(card => {
+        const nameElement = card.querySelector('h3');
+        if (nameElement && nameElement.textContent.includes('Python and Video Editing')) {
+          card.style.cursor = 'pointer';
+          card.addEventListener('click', function(e) {
+            if (!e.target.closest('.hire-now-btn')) {
+              window.location.href = 'https://www.thalexa.in/aarush.html';
+            }
+          });
+        }
+      });
+
+      // --- Category Card Click Functionality ---
+      const categoryCards = document.querySelectorAll('.category-card');
+      categoryCards.forEach(card => {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', function() {
+          const categoryName = this.querySelector('h3').textContent;
+          window.location.href = `https://www.thalexa.in/search.html?category=${encodeURIComponent(categoryName)}`;
+        });
+      });
+    });
+  </script>
+  
+    <script>
+    // --- Initialize Supabase Client ---
+    const supabaseUrl = 'https://jpoyfkuujdlhfbsqmzkp.supabase.co';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impwb3lma3V1amRsaGZic3FtemtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk5MjkxMjAsImV4cCI6MjA3NTUwNTEyMH0.5HxSH9zeDVH3n8pDy6ivAHCxjsDkZhodL8B-TE7DH0c';
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+    // --- Get HTML Elements from the Header ---
+    const joinNowButton = document.getElementById('join-now-btn');
+    const userProfileIcon = document.getElementById('user-profile-icon');
+    const profilePic = document.getElementById('profile-pic');
+
+    // --- Use onAuthStateChange to handle login redirects AND existing sessions ---
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+        
+        if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') {
+            // This handles both a new login redirect AND a returning user
+            if (session) {
+                // User IS logged in
+                if (joinNowButton) joinNowButton.style.display = 'none';
+                if (userProfileIcon) userProfileIcon.style.display = 'flex';
+                
+                // Set the profile picture
+                if (profilePic && session.user.user_metadata?.avatar_url) {
+                    // Fixed typo: it's 'user_metadata'
+                    profilePic.src = session.user.user_metadata.avatar_url;
+                } else if (profilePic) {
+                    // Fallback if no avatar URL exists
+                    profilePic.src = `https://placehold.co/42x42/0a0a0a/D4AF37?text=${session.user.email.charAt(0).toUpperCase()}`;
+                }
+
+                // **CRITICAL STEP:** Clean the URL after a successful redirect
+                if (window.location.hash.includes('access_token')) {
+                    // This removes the #access_token=... from the URL without reloading the page
+                    window.history.replaceState(null, '', window.location.pathname);
+                }
+            }
+        } else if (event === 'SIGNED_OUT') {
+            // User IS NOT logged in
+            if (joinNowButton) joinNowButton.style.display = 'flex';
+            if (userProfileIcon) userProfileIcon.style.display = 'none';
+        }
+    });
+  </script>
+  </body>
+</html>
